@@ -86,7 +86,7 @@ Turn fragmented deployment, incident, ownership, and telemetry records into a va
 
 **Exit gate:** G-05 — Agent gate (L2 (evidence and safety ACs))
 
-**Ruling dependency:** None.
+**Ruling dependency:** R-09 (binds F-16 and AC-14 at Stage 4 design time; does not block F-17 or F-18)
 
 ### Stage 5 — Scale options (post-pilot, feature-level only until a stage becomes 'next')
 
@@ -109,7 +109,7 @@ The machine-readable record is `data/execution-matrix-v2.0.json`. The beads grap
 - **R-01:** Team representation: literal string ('Team Bedrock') vs ops:Team node with its own URI? Recommendation: Team node — the source already models ops:Team as one of the five classes, and renames are exactly the identity pain this product exists to remove
 - **R-02:** Environment vocabulary: is deployedIn a region (us-east-1), an environment (prod), or both as two properties? Recommendation: Two properties — the source flags the conflation as an ambiguity to separate before the first incident makes it expensive
 - **R-06:** Licence verification: pySHACL and Prometheus licences were NOT VERIFIED from primary files in the research pass Recommendation: Close it in S0 — it is a half-hour read of two licence files, and adopting first is how unverified claims harden into facts
-- **R-09:** When the Stage 4 agent assembles context, what do the degradation levels (Supported / Partial / Unsupported) mean — specifically, can an empty context plan ever count as Supported? Recommendation: Pin to the upstream empty-case rule, cited against the upstream/develop conflict (architect assessment SS1.6/F10): the no-evidence case must never read as Supported. The ContextService contract furniture is adopted as a PATTERN only (assessment S-02) — no runtime dependency on either branch.
+- **R-09:** When the Stage 4 agent assembles context, what do the degradation levels (Supported / Partial / Unsupported) mean — specifically, can an empty context plan ever count as Supported? Recommendation: Pin to the upstream empty-case rule, cited against the upstream/develop conflict (architect assessment §1.6/F10): the no-evidence case must never read as Supported. The ContextService contract furniture is adopted as a PATTERN only (assessment S-02) — no runtime dependency on either branch.
 
 ## Negative space
 

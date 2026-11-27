@@ -152,7 +152,7 @@
    "blocked_on_ruling": true
   },
   {
-   "depends_on_ruling": "",
+   "depends_on_ruling": "R-09 (binds F-16 and AC-14 at Stage 4 design time; does not block F-17 or F-18)",
    "features": [
     "F-16",
     "F-17",
@@ -175,7 +175,8 @@
     "ruling_owner": "owner",
     "stage": "S4"
    },
-   "blocked_on_ruling": false
+   "blocked_on_ruling": false,
+   "rollup_note": "Stage rollup corrected in v2.0: the v1.3 stage row named no ruling, but F-16, AC-14, T-14, and G-05 evidence all name R-09."
   },
   {
    "depends_on_ruling": "R-04, R-07",
@@ -1991,7 +1992,7 @@
     "Adopt fork develop's rule: a plan without graph read is Unsupported, and the empty-plan case follows develop's tests",
     "Define ops-graph's own semantics from scratch"
    ],
-   "recommendation": "Pin to the upstream empty-case rule, cited against the upstream/develop conflict (architect assessment SS1.6/F10): the no-evidence case must never read as Supported. The ContextService contract furniture is adopted as a PATTERN only (assessment S-02) — no runtime dependency on either branch.",
+   "recommendation": "Pin to the upstream empty-case rule, cited against the upstream/develop conflict (architect assessment §1.6/F10): the no-evidence case must never read as Supported. The ContextService contract furniture is adopted as a PATTERN only (assessment S-02) — no runtime dependency on either branch.",
    "cheapest_test": "Write the three degradation cases as fixtures against the Stage 3 incident question and check the empty-context case by hand",
    "blocks": [
     "C-13",
@@ -2081,7 +2082,7 @@
   {
    "id": "K-10",
    "candidate": "Literal ContextService reuse via the installed binary's context_plan tool (assessment S-07)",
-   "reason": "Feasible only via an owner allowlist change, low unique value over the pattern adoption (S-02), and built on the one artefact fork develop does not carry — a redeploy from the owner's own fork would delete the tool the integration was built on (assessment SS1.2/F10)"
+   "reason": "Feasible only via an owner allowlist change, low unique value over the pattern adoption (S-02), and built on the one artefact fork develop does not carry — a redeploy from the owner's own fork would delete the tool the integration was built on (assessment §1.2/F10)"
   },
   {
    "id": "K-11",

@@ -141,7 +141,7 @@ def parse_ids(text):
 
 
 def clean(text):
-    return str(text).replace("Neo's", "the owner's").replace('"ruling_owner": "Neo"', '"ruling_owner": "owner"')
+    return str(text).replace("Neo's", "the owner's").replace('"ruling_owner": "Neo"', '"ruling_owner": "owner"').replace("assessment SS1.6/F10", "assessment \u00a71.6/F10").replace("SS1.2/F10", "\u00a71.2/F10")
 
 
 def main():
@@ -227,6 +227,10 @@ def main():
         row["outcome"] = STAGE_OUTCOMES[s["id"]]
         row["gate_detail"] = gates[s["gate"]]
         row["blocked_on_ruling"] = bool(s.get("depends_on_ruling"))
+        if s["id"] == "S4":
+            row["depends_on_ruling"] = "R-09 (binds F-16 and AC-14 at Stage 4 design time; does not block F-17 or F-18)"
+            row["blocked_on_ruling"] = False
+            row["rollup_note"] = "Stage rollup corrected in v2.0: the v1.3 stage row named no ruling, but F-16, AC-14, T-14, and G-05 evidence all name R-09."
         enriched_stages.append(row)
 
     traceability = []

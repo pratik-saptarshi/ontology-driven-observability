@@ -134,7 +134,7 @@
    "type": "epic",
    "priority": 2,
    "status": "open",
-   "description": "## Outcome\nA bounded agent pilot: one read-only agent answers with ranked, evidence-citing hypotheses and cannot write, deploy, or remediate without human approval.\n\n## Source phase\nSRC-RPT §6 Phase 4 (one evening; only after Stage 3 earned its keep)\n\n## Features\nF-16, F-17, F-18\n\n## Ruling dependency\nNone.",
+   "description": "## Outcome\nA bounded agent pilot: one read-only agent answers with ranked, evidence-citing hypotheses and cannot write, deploy, or remediate without human approval.\n\n## Source phase\nSRC-RPT §6 Phase 4 (one evening; only after Stage 3 earned its keep)\n\n## Features\nF-16, F-17, F-18\n\n## Ruling dependency\nR-09 (binds F-16 and AC-14 at Stage 4 design time; does not block F-17 or F-18)",
    "acceptance_criteria": "Exit gate G-05 passes on the evidence named in the gate record; no later-stage evidence is substituted.",
    "labels": [
     "roadmap",
@@ -689,7 +689,7 @@
    "type": "decision",
    "priority": 1,
    "status": "open",
-   "description": "## Question\nWhen the Stage 4 agent assembles context, what do the degradation levels (Supported / Partial / Unsupported) mean — specifically, can an empty context plan ever count as Supported?\n\n## Options\n- Pin to the upstream NeuroStrata rule: an empty plan is never Supported (empty => Partial at best; no graph read => Unsupported)\n- Adopt fork develop's rule: a plan without graph read is Unsupported, and the empty-plan case follows develop's tests\n- Define ops-graph's own semantics from scratch\n\n## Recommendation\nPin to the upstream empty-case rule, cited against the upstream/develop conflict (architect assessment SS1.6/F10): the no-evidence case must never read as Supported. The ContextService contract furniture is adopted as a PATTERN only (assessment S-02) — no runtime dependency on either branch.\n\n## Cheapest test\nWrite the three degradation cases as fixtures against the Stage 3 incident question and check the empty-context case by hand\n\n## Status\nOPEN — needed at Stage 4 design time (gate G-05); pattern adoption itself approved by the owner 2026-11-24 as part of the v1.3 amendment",
+   "description": "## Question\nWhen the Stage 4 agent assembles context, what do the degradation levels (Supported / Partial / Unsupported) mean — specifically, can an empty context plan ever count as Supported?\n\n## Options\n- Pin to the upstream NeuroStrata rule: an empty plan is never Supported (empty => Partial at best; no graph read => Unsupported)\n- Adopt fork develop's rule: a plan without graph read is Unsupported, and the empty-plan case follows develop's tests\n- Define ops-graph's own semantics from scratch\n\n## Recommendation\nPin to the upstream empty-case rule, cited against the upstream/develop conflict (architect assessment §1.6/F10): the no-evidence case must never read as Supported. The ContextService contract furniture is adopted as a PATTERN only (assessment S-02) — no runtime dependency on either branch.\n\n## Cheapest test\nWrite the three degradation cases as fixtures against the Stage 3 incident question and check the empty-context case by hand\n\n## Status\nOPEN — needed at Stage 4 design time (gate G-05); pattern adoption itself approved by the owner 2026-11-24 as part of the v1.3 amendment",
    "acceptance_criteria": "The owner records one option, or an explicit alternative, in the project decision record; blocked rows name this ruling until then.",
    "labels": [
     "decision",
