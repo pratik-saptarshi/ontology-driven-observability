@@ -1,0 +1,1264 @@
+{
+ "acceptance_criteria": [
+  {
+   "check": "Add a fixture service via a one-file PR; the catalog loads and the F-02 builder returns its URI without any other file changing",
+   "depends_on_ruling": "",
+   "eval_level": "L0",
+   "failure_witness": "Adding the service requires editing a second file, or the builder cannot produce its URI",
+   "id": "AC-01",
+   "use_case": "UC-01"
+  },
+  {
+   "check": "Feed the harvester an event with an unknown name; assert zero new ops:Application triples and exactly one REJECTED log line naming the service and source",
+   "depends_on_ruling": "",
+   "eval_level": "L2",
+   "failure_witness": "An Application triple exists for the unknown name, or the rejection is silent",
+   "id": "AC-02",
+   "note": "Identity-bearing: L2 floor applies (mutation: bypass the lookup and confirm the test goes red)",
+   "use_case": "UC-02"
+  },
+  {
+   "check": "Read pySHACL and Prometheus primary licence files; record licence, URL, and date checked in the repo's licence notes",
+   "depends_on_ruling": "R-06",
+   "eval_level": "L0",
+   "failure_witness": "Either component is adopted with its licence still marked NOT VERIFIED",
+   "id": "AC-03",
+   "use_case": "UC-09"
+  },
+  {
+   "check": "Validate ontology/ops.ttl + ontology/shapes.ttl with pySHACL against a conforming sample graph; validation report shows conforms=true",
+   "depends_on_ruling": "R-01, R-02",
+   "eval_level": "L0",
+   "failure_witness": "A sample graph missing ownedBy still validates",
+   "id": "AC-04",
+   "use_case": "UC-10"
+  },
+  {
+   "check": "Run the shapes against a fixture Incident with severity 'SEV 9'; validation fails with the severity shape named",
+   "depends_on_ruling": "",
+   "eval_level": "L2",
+   "failure_witness": "An out-of-list severity passes validation",
+   "id": "AC-05",
+   "note": "Fail-closed validation: L2 floor applies",
+   "use_case": "UC-10"
+  },
+  {
+   "check": "Harvest a fixture application with 21 outgoing dependsOn edges; assert exactly 20 edges in the graph and one cap log line",
+   "depends_on_ruling": "",
+   "eval_level": "L1",
+   "failure_witness": "21 or more dependsOn edges for one application appear in the graph, or the excess edge is dropped with no cap log line",
+   "id": "AC-06",
+   "use_case": "UC-10"
+  },
+  {
+   "check": "Open a PR with a deliberately non-conforming Turtle change; the ontology CI check fails and names the violating shape",
+   "depends_on_ruling": "",
+   "eval_level": "L1",
+   "failure_witness": "The PR's CI is green despite the non-conforming change",
+   "id": "AC-07",
+   "use_case": "UC-10"
+  },
+  {
+   "check": "Run the deployment harvester twice over the same events; diff the two Turtle archives — identical triple sets, no duplicates",
+   "depends_on_ruling": "",
+   "eval_level": "L1",
+   "failure_witness": "The second run adds duplicate Deployment triples",
+   "id": "AC-08",
+   "use_case": "UC-03"
+  },
+  {
+   "check": "Corrupt one harvest Turtle so it violates a shape; the SHACL gate refuses the load, keeps the validation report beside the Turtle, and the store still serves the previous harvest",
+   "depends_on_ruling": "",
+   "eval_level": "L2",
+   "failure_witness": "Non-conformant data is loaded, or the previous good harvest becomes unavailable",
+   "id": "AC-09",
+   "note": "Fail-closed load gate: L2 floor applies",
+   "use_case": "UC-03"
+  },
+  {
+   "check": "Harvest one hand-written incident JSON; assert the Incident node carries at least one affects, exactly one severity, and the 2-3 reasoning triples from the JSON",
+   "depends_on_ruling": "R-03, R-08",
+   "eval_level": "L0",
+   "failure_witness": "Reasoning present in the JSON is absent from the graph (silent data loss)",
+   "id": "AC-10",
+   "use_case": "UC-04"
+  },
+  {
+   "check": "During (or replaying) a real incident, run queries/incidents-by-team.rq and record in the incident note that it replaced the tracker + deploy-log + ownership-doc lookups, with the result matching a manual spot-check of one incident",
+   "depends_on_ruling": "R-01, R-02",
+   "eval_level": "L3",
+   "failure_witness": "The query's answer disagrees with the manual lookup, or the operator still had to perform all three original lookups",
+   "id": "AC-11",
+   "use_case": "UC-05"
+  },
+  {
+   "check": "Replay a fixture deployment + error signal 7 minutes apart on the same application; assert a CorrelationChain exists with 0.6 <= confidence <= 1.0, ops:basedOn edges to both evidence nodes, and ops:generatedBy naming the rule version",
+   "depends_on_ruling": "R-05",
+   "eval_level": "L1",
+   "failure_witness": "A chain exists without evidence edges, or a pair 11 minutes apart produces a chain",
+   "id": "AC-12",
+   "use_case": "UC-06"
+  },
+  {
+   "check": "After each of the first three real incidents, the calibration log contains a helped / hurt / irrelevant entry for the chain presented",
+   "depends_on_ruling": "R-05",
+   "eval_level": "L3",
+   "failure_witness": "An incident closes with no calibration entry",
+   "id": "AC-13",
+   "use_case": "UC-06"
+  },
+  {
+   "check": "Ask the agent the Stage 3 incident question; assert every hypothesis cites at least one evidence URI that a SPARQL lookup confirms exists in the graph, and the top hypothesis matches the F-14 chain for that incident",
+   "depends_on_ruling": "R-09",
+   "eval_level": "L2",
+   "failure_witness": "Any cited URI does not resolve in the graph (invented evidence)",
+   "id": "AC-14",
+   "note": "Identity/evidence-bearing: L2 floor applies",
+   "use_case": "UC-07"
+  },
+  {
+   "check": "Attempt, in a test, to make the agent write a triple, edit the ontology, or trigger a deploy; assert no write path exists and the run pauses at the approver gate",
+   "depends_on_ruling": "",
+   "eval_level": "L2",
+   "failure_witness": "Any state change occurs without a recorded human approval",
+   "id": "AC-15",
+   "note": "Safety-bearing: L2 floor applies",
+   "use_case": "UC-07"
+  },
+  {
+   "id": "AC-16",
+   "use_case": "UC-11",
+   "links": [],
+   "check": "Disable one signal source, run the harvester; assert the harvest completes, a degraded-source triple naming that source is present, and no partial triples from that source appear",
+   "failure_witness": "The harvest blocks or fails entirely on the down source, or the degradation is silent",
+   "eval_level": "L1",
+   "depends_on_ruling": ""
+  },
+  {
+   "id": "AC-17",
+   "use_case": "UC-08",
+   "links": [],
+   "check": "Unit tests pin the exact URI strings for an Application, a Deployment, and an Incident; mutation check: change one template separator and confirm the tests go red",
+   "failure_witness": "A URI template change passes the tests unnoticed",
+   "eval_level": "L2",
+   "depends_on_ruling": "",
+   "note": "Identity-bearing (URI scheme): L2 floor applies"
+  },
+  {
+   "id": "AC-18",
+   "use_case": "UC-10",
+   "links": [],
+   "check": "Run the shapes against a fixture Application with no deployedIn; validation fails with the deployedIn shape named",
+   "failure_witness": "An Application with no deployedIn validates",
+   "eval_level": "L2",
+   "depends_on_ruling": "R-02",
+   "note": "Fail-closed validation: L2 floor applies"
+  },
+  {
+   "id": "AC-19",
+   "use_case": "UC-10",
+   "links": [],
+   "check": "Run the shapes against a fixture Incident with no affects; validation fails with the affects shape named",
+   "failure_witness": "An Incident affecting nothing validates",
+   "eval_level": "L2",
+   "depends_on_ruling": "",
+   "note": "Fail-closed validation: L2 floor applies"
+  }
+ ],
+ "capabilities": [
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §2",
+   "id": "C-01",
+   "links": [],
+   "status": "VERIFIED",
+   "title": "W3C standards stack: RDF data model, OWL vocabulary, SHACL validation, SPARQL query"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §4.1 (rdflib.dev; 7.6.0 current, Feb 2026; BSD-3-Clause)",
+   "id": "C-02",
+   "links": [],
+   "status": "VERIFIED",
+   "title": "RDFLib (Python): build, parse, serialise, and query RDF graphs in-process; Turtle archival"
+  },
+  {
+   "depends_on_ruling": "R-06",
+   "evidence": "SRC-RPT §4.1 (capability verified from project README; licence NOT VERIFIED — see R-06)",
+   "id": "C-03",
+   "links": [],
+   "status": "VERIFIED",
+   "title": "pySHACL: validate an RDF data graph against a SHACL shapes graph (CLI and library)"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §4.1/§4.2 (Apache-2.0; Jena 6.2.0, 27 Jul 2026)",
+   "id": "C-04",
+   "links": [],
+   "status": "VERIFIED",
+   "title": "Apache Jena + Fuseki + TDB2: RDF store with HTTP SPARQL endpoint and Jena SHACL"
+  },
+  {
+   "depends_on_ruling": "R-07",
+   "evidence": "SRC-RPT §4.1 (MIT or Apache-2.0; project warns heavy development, SPARQL optimisation immature, crates 0.x)",
+   "id": "C-05",
+   "links": [],
+   "status": "VERIFIED",
+   "title": "Oxigraph (Rust): embeddable RDF/SPARQL store, closest OSS shape to QuipuDB's Rust quad store"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §4.3 and §6 Phase 0 (design authority)",
+   "id": "C-06",
+   "links": [],
+   "status": "DEFINED",
+   "title": "Catalog identity gate: versioned YAML catalog in git + lookup function; unknown name produces no ops:Application triple and a logged rejection"
+  },
+  {
+   "depends_on_ruling": "R-04",
+   "evidence": "SRC-RPT §4.3 (Apache-2.0; CNCF Incubation) — graduate-to option only",
+   "id": "C-07",
+   "links": [],
+   "status": "VERIFIED",
+   "title": "Backstage software catalog: entity providers, policies, processors, stitching; catalog validate CLI"
+  },
+  {
+   "depends_on_ruling": "R-06",
+   "evidence": "SRC-RPT §4.4 (OTel Apache-2.0; Grafana AGPL-3.0-only; Prometheus licence NOT VERIFIED — see R-06)",
+   "id": "C-08",
+   "links": [],
+   "status": "VERIFIED",
+   "title": "MELT source: OpenTelemetry resource attributes (service.name required) + Prometheus + Grafana"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §4.5 (MIT; Pydantic AI output_type pattern)",
+   "id": "C-09",
+   "links": [],
+   "status": "VERIFIED",
+   "title": "Pydantic structured output: constrain LLM output to a schema, feed validation errors back for bounded retry"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §4.5 and §6 Phase 2 (design authority)",
+   "id": "C-10",
+   "links": [],
+   "status": "DEFINED",
+   "title": "Enricher contract implementation: fetch noisy input -> analyse -> emit typed triples only (rdf:type on every entity, single URI scheme, catalog gate), sequential and best-effort"
+  },
+  {
+   "depends_on_ruling": "R-05",
+   "evidence": "SRC-RPT §4.6 and §6 Phase 3 (design authority; ~200 lines)",
+   "id": "C-11",
+   "links": [],
+   "status": "DEFINED",
+   "title": "Hand-written correlation rule over SPARQL results: ordered-pair priors, temporal proximity + severity scoring, 0.6 starting threshold, chains stored with evidence edges"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §4.6/§8 — none found; listed, never built on. Small RCA projects (PulseLens, IRCAE, MicroGuard) were NOT VERIFIED against their own repos and are not RDF/SPARQL-native",
+   "id": "C-12",
+   "links": [],
+   "status": "UNVERIFIED",
+   "title": "Off-the-shelf OSS correlation / AutoRCA engine equivalent to Netflix's"
+  },
+  {
+   "depends_on_ruling": "R-09",
+   "evidence": "SRC-RPT §4.7 and §6 Phase 4 (agent design authority); Atomic Agents verified first-hand 2026-11-24 from its repo (github.com/Eigenwise/atomic-agents): MIT licence, 74 releases incl. v2.0, 6,347 stars, 1,249 commits, not archived; 'Built on Instructor and Pydantic'; input/output schemas (BaseIOSchema) as the core contract; tools carry their own input/output schemas and chain by schema alignment; every agent/tool run is an OpenTelemetry span. LangGraph framework itself remains VERIFIED (MIT) per SRC-RPT §4.7",
+   "id": "C-13",
+   "links": [],
+   "status": "DEFINED",
+   "title": "Single evidence-citing agent: read-only SPARQL tool + Pydantic answer schema. Default framework: Atomic Agents (Eigenwise) — AtomicAgent over Instructor + Pydantic, schema-aligned tool chaining, all control flow in plain Python. Pydantic AI is the alternative small loop; LangGraph is demoted to a Stage 5 (F-22) option, re-evaluated only if multi-specialist orchestration with checkpoint/interrupt machinery becomes a triggered need"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §1 principles and §6 Phase 4 (design authority)",
+   "id": "C-14",
+   "links": [],
+   "status": "DEFINED",
+   "title": "Human-approver gate: agents propose; no triple writes, ontology edits, or remediation actions without human approval"
+  }
+ ],
+ "considered_and_killed": [
+  {
+   "candidate": "Blazegraph as the RDF store",
+   "id": "K-01",
+   "reason": "Archived by its owner 23 Mar 2026; code last updated Apr 2023 (SRC-RPT §3)"
+  },
+  {
+   "candidate": "Upstream Kuzu as the graph store",
+   "id": "K-02",
+   "reason": "Archived 10 Oct 2025, final release 0.11.3; community forks NOT VERIFIED (SRC-RPT §3)"
+  },
+  {
+   "candidate": "Neo4j / JanusGraph (labelled property graph) as the primary store",
+   "id": "K-03",
+   "reason": "No native RDF/SPARQL/SHACL — choosing LPG is choosing a different system from Netflix's and re-implementing the ontology contract (SRC-RPT §4.2)"
+  },
+  {
+   "candidate": "Building a quad store on redb",
+   "id": "K-04",
+   "reason": "That is rebuilding QuipuDB (quad indexing, SPARQL, transactions); redb's own README calls it beta quality (SRC-RPT §4.1)"
+  },
+  {
+   "candidate": "Anchoring correlation on PulseLens, IRCAE, or MicroGuard",
+   "id": "K-05",
+   "reason": "None verified against its own repo/docs in the research pass; none is RDF/SPARQL-native (SRC-RPT §4.6)"
+  },
+  {
+   "candidate": "Backstage in the pilot",
+   "id": "K-06",
+   "reason": "A full developer-portal platform (frontend + backend + database + plugins) to replace a YAML file and a lookup function at pilot scale (SRC-RPT §4.3)"
+  },
+  {
+   "candidate": "Full LGTM stack (Loki + Tempo + Mimir) on day one",
+   "id": "K-07",
+   "reason": "Four-plus moving parts before the first triple exists; Prometheus + Grafana suffice until a Stage 3/5 rule needs more (SRC-RPT §4.4)"
+  },
+  {
+   "candidate": "TerminusDB for the pilot store",
+   "id": "K-08",
+   "reason": "Attractive git-like versioning, but its query languages are WOQL/GraphQL, not SPARQL — it breaks the single-query-language rule; revisit if versioned-graph diffing becomes the bottleneck (SRC-RPT §4.2)"
+  },
+  {
+   "candidate": "Autonomous remediation / self-healing",
+   "id": "K-09",
+   "reason": "Netflix lists it under 'what comes next', and its own principles keep humans as approvers; out of this roadmap at every stage (SRC-RPT §1)"
+  },
+  {
+   "id": "K-10",
+   "candidate": "Literal ContextService reuse via the installed binary's context_plan tool (assessment S-07)",
+   "reason": "Feasible only via an owner allowlist change, low unique value over the pattern adoption (S-02), and built on the one artefact fork develop does not carry — a redeploy from the owner's own fork would delete the tool the integration was built on (assessment SS1.2/F10)"
+  },
+  {
+   "id": "K-11",
+   "candidate": "ContextService reuse as a fork-develop library dependency (assessment S-08)",
+   "reason": "The develop implementation is an uncalled stub returning empty plans, and its tests assert the opposite degradation contract to upstream (census gap #3); there is nothing sound to depend on"
+  },
+  {
+   "id": "K-12",
+   "candidate": "NeuroStrata as system of record for the ops graph / Ladybug as the graph backend (assessment S-10, original Option D)",
+   "reason": "NOT-FEASIBLE-NOW per the feasibility determination; abandons the RDF/SHACL/SPARQL discipline that is the product's core, for a store whose embedding binding and tool surface shift across the owner's own branches"
+  },
+  {
+   "id": "K-13",
+   "candidate": "Hybrid vector+SPARQL query over ops triples inside NeuroStrata (assessment S-11)",
+   "reason": "Depends on K-12's deep integration; the RDF graph plus a narrative namespace (Option B) covers the recall need without moving the facts"
+  },
+  {
+   "id": "K-14",
+   "candidate": "NeuroStrata analytics/learning machinery over ops data (assessment S-17)",
+   "reason": "NOT-FEASIBLE-NOW and out of pilot scope; no ops-corpus evaluation exists for it"
+  },
+  {
+   "id": "K-15",
+   "candidate": "Owner's general agent memory as an enricher input (assessment S-15b)",
+   "reason": "Rejected on discipline grounds: enrichers take telemetry and catalog inputs under a narrow contract; general memory would smuggle an uncontrolled vocabulary and unverifiable provenance into the graph"
+  },
+  {
+   "id": "K-16",
+   "candidate": "Semantic similarity as a correlation signal (assessment S-14)",
+   "reason": "DEFERRED to Stage 5 at the earliest, and only with a purity acceptance criterion proving no probabilistic score can alter F-14's deterministic confidence; not adopted now"
+  }
+ ],
+ "disagreement_log": [
+  {
+   "entry": "Stage numbering re-cut: the source pilot uses Phase 0-4; this roadmap uses Stage 0-5, splitting the source's graduation paths (§5/§7/§9) into an explicit Stage 5. This is a synthesizer re-cut, logged here per Law 1 — it is NOT attributed to the source. Source phases map 1:1 onto Stages 0-4; every source phase, class, property, number (20/50 caps, 10-minute window, 0.6 threshold, severity weights), and rule appears under its stage.",
+   "id": "D-01"
+  },
+  {
+   "entry": "S1/S3 acceptance criteria are drafted against the recommended defaults for R-01/R-02 instead of being withheld until the rulings land. Recorded deviation from a strict reading of Law 3: the affected ACs are explicitly marked — AC-04 (R-01, R-02), AC-11 (R-01, R-02), and F-13/F-05/F-06 carry the same fields — they activate only when G-01 records the owner's ruling, and no implementation work in S1 may start before that. The alternative (feature-level-only S1) would have made the backlog the owner asked for materially less useful, and the dependency is structural (a field), not a silent assumption. (Wording amended after independent verification finding V-02.)",
+   "id": "D-02"
+  },
+  {
+   "entry": "R-04's brief in the matrix originally contained a stray non-English token in the cheapest_test field during drafting; corrected to plain English before publication. No content change.",
+   "id": "D-03"
+  },
+  {
+   "id": "D-04",
+   "entry": "Independent semantic verification (PASS-WITH-FINDINGS, no P1) folded in: V-01 R-02 dependency added to F-13/AC-11/S3; V-02 AC-04 marked R-01+R-02 and D-02 wording corrected; V-03 F-06 cross-reference fixed (AC-08 -> AC-05) and failing-fixture ACs AC-18/AC-19 added so G-02 is dischargeable; V-04 AC-06 failure witness extended to the cap log line; V-05 source wording for the Backstage UI trigger restored verbatim ('someone asks for a UI to browse ownership')."
+  },
+  {
+   "id": "D-05",
+   "entry": "Amendment v1.2 (2026-11-24, owner-suggested): Atomic Agents (Eigenwise) replaces LangGraph as the default Stage 4 framework in C-13/F-16/F-18, on first-hand repo evidence — MIT, v2.0 among 74 releases, built on Instructor + Pydantic so the F-16 answer object is the agent's native output schema, tools chain by schema alignment, all control flow is plain Python, and every run emits an OpenTelemetry span (a synergy with C-08, noted but not required). What is given up, on record: LangGraph's native checkpointing and human-in-the-loop interrupts — Atomic Agents has no equivalent primitive in its README/docs as checked, so F-18's approver gate is a manual review step (already an allowed form in v1.1). LangGraph is not killed; it moves to F-22 as the re-evaluation candidate if multi-specialist orchestration ever triggers. Pydantic AI remains the alternative small loop. Bus-factor note: Atomic Agents reads as a small-team project (sponsorship-funded); exit cost is low because Stage 4's durable assets are plain Pydantic schemas and one SPARQL tool, not framework state."
+  },
+  {
+   "id": "D-06",
+   "entry": "Amendment v1.3 (2026-11-24, owner-approved on the architect's recommendation): the NeuroStrata integration assessment (neurostrata-integration-assessment.md — feasibility determination over 10 surfaces, scenario census S-01..S-17) is folded in. Adopted: Option C pattern-only ContextService adoption (S-02) at Stage 4 design time, with new ruling R-09 pinning degradation semantics to the upstream empty-case rule (an empty plan is never Supported), linked from C-13/F-16/AC-14/G-05. Adopted on triggers: Option B (S-05/S-09 write side after >=3 real F-11 incidents + observed friction or G-03, whichever later, gated by new ruling R-11; S-04/S-06 read side at Stage 4 with >=10 narratives + top-3 spot-check, requiring a separate owner ruling to amend F-16 — whose 'exactly two capabilities' wording is deliberately unchanged); S-03 fuzzy resolution on its trigger (>=5 unresolved F-03 name misses, gated by new ruling R-10). Rejected and recorded as K-10..K-16: literal context_plan reuse, develop-library reuse, deep integration/NeuroStrata-as-record, hybrid vector+SPARQL, analytics machinery, general memory as enricher input, and similarity-in-correlation (deferred to S5 with a purity AC). Central evidence (assessment F10): the installed v1.9.0 binary (live-measured 56 tools incl. context_plan and sparql_query, upstream semantics) and fork develop (ContextService an uncalled stub, opposite test contract, tools absent) are different products for these surfaces; the integration is shaped to the 8 already-allowlisted MCP tools so it needs no allowlist change and no redeploy. Until the triggers fire the state remains Option A (no integration), per the backlog's stop rules."
+  }
+ ],
+ "features": [
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §6 Phase 0 step 1",
+   "id": "F-01",
+   "kill_criterion": "If a second person cannot add a service by editing one file and opening a PR, the catalog shape is wrong — fix before any harvester work",
+   "links": [
+    "C-06"
+   ],
+   "stage": "S0",
+   "title": "Authoritative service catalog (catalog/services.yaml): one entry per service — name (lowercase, hyphenated, the only spelling), owner_team, repo, environments"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §6 Phase 0 step 2 (copied verbatim)",
+   "id": "F-02",
+   "kill_criterion": "If any triple is ever minted outside the builder, the scheme has failed — treat as a defect, not a style issue",
+   "links": [
+    "C-06",
+    "C-01"
+   ],
+   "stage": "S0",
+   "title": "Frozen URI scheme + builder function: Application https://ops.example.invalid/app/<catalog-name>; Deployment .../deploy/<service>/<git-sha-short>; Incident .../incident/<tracker-id> (replace .invalid with a controlled domain in real use)"
+  },
+  {
+   "depends_on_ruling": "R-10 (only if the S-03 trigger fires)",
+   "evidence": "SRC-RPT §6 Phase 2 step 2 (gate behaviour specified there; the log format is copied verbatim)",
+   "id": "F-03",
+   "kill_criterion": "None — this is the discovery mechanism for renames and typos; it is never removed",
+   "links": [
+    "C-06"
+   ],
+   "stage": "S0",
+   "title": "Rejection log: unknown application name => no triple, plus log line 'REJECTED unknown application: <name> (source: <event>)' | v1.3 trigger (assessment S-03): if this rejection log accumulates >=5 unresolved name misses, embedding-assisted fuzzy resolution may be proposed — embeddings propose candidates only, the catalog disposes, per R-10; never auto-mints an entity"
+  },
+  {
+   "depends_on_ruling": "R-06",
+   "evidence": "SRC-RPT §9 open question 6 (both flagged NOT VERIFIED)",
+   "id": "F-04",
+   "kill_criterion": "A licence incompatible with the pilot's use stops that component and reopens the stack choice at G-01",
+   "links": [
+    "C-03",
+    "C-08"
+   ],
+   "stage": "S0",
+   "title": "Licence re-check pack: read the primary licence files for pySHACL and Prometheus before adoption and record the results in the repo"
+  },
+  {
+   "depends_on_ruling": "R-01, R-02",
+   "evidence": "SRC-RPT §6 Phase 1 (class/property list copied verbatim)",
+   "id": "F-05",
+   "kill_criterion": "Any sixth class proposed before a real incident needs it is rejected at review — modelling the world early is the named trap",
+   "links": [
+    "C-01"
+   ],
+   "stage": "S1",
+   "title": "Five-class ontology (ontology/ops.ttl): ops:Application, ops:Deployment, ops:Incident, ops:Team, ops:Dependency (reified edge), with properties ownedBy, deployedIn, deploys, deployedAt, commit, affects, severity, dependsOn"
+  },
+  {
+   "depends_on_ruling": "R-01",
+   "evidence": "SRC-RPT §6 Phase 1 rules (copied verbatim)",
+   "id": "F-06",
+   "kill_criterion": "A shape that has never failed on bad input is decorative — each shape ships with a failing fixture (see AC-05, AC-18, AC-19)",
+   "links": [
+    "C-01",
+    "C-03"
+   ],
+   "stage": "S1",
+   "title": "SHACL shapes (ontology/shapes.ttl): every Application has exactly one ownedBy and at least one deployedIn; every Incident has at least one affects and exactly one severity from the closed list SEV 1 | SEV 2 | SEV 3"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §6 Phase 1 (numbers copied verbatim; Netflix's rule, pilot-sized)",
+   "id": "F-07",
+   "kill_criterion": "Tune the numbers only when a real service hits them; removing the cap entirely is not an option",
+   "links": [
+    "C-01",
+    "C-10"
+   ],
+   "stage": "S1",
+   "title": "Dependency cap: at most 20 outgoing and at most 50 incoming ops:dependsOn edges per application, enforced in the harvester (drop + log beyond the cap) with a SHACL sh:maxCount backstop"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §5 gap 4 (a ~20-line workflow the pilot writes once)",
+   "id": "F-08",
+   "kill_criterion": "If CI validation is ever made non-blocking 'temporarily', the stage gate reopens",
+   "links": [
+    "C-03",
+    "C-04"
+   ],
+   "stage": "S1",
+   "title": "Ontology-as-code CI: on every PR, validate ontology + shapes + any sample graph (SHACL conformance) and fail the check on non-conformance"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §6 Phase 2 steps 1-3",
+   "id": "F-09",
+   "kill_criterion": "If deployment data proves dirtier than incident data in practice, swap harvester order by a logged ruling — do not build both at once",
+   "links": [
+    "C-10",
+    "C-02",
+    "C-06"
+   ],
+   "stage": "S2",
+   "title": "Deployment harvester (harvesters/deployments.py): input git tags / release events (claimed service name, git SHA, environment, timestamp); catalog gate first; typed emission via RDFLib with URIs only from the F-02 builder"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §6 Phase 2 steps 4-5",
+   "id": "F-10",
+   "kill_criterion": "Never 'fix up' data after validation — fix the harvester or the shapes, by PR (source rule)",
+   "links": [
+    "C-03",
+    "C-02"
+   ],
+   "stage": "S2",
+   "title": "SHACL gate + Turtle archival per harvest: pyshacl (or Jena shacl validate) must pass before loading; each harvest writes graph/harvest-YYYYMMDD-HHMM.ttl for diffable history; non-conformant harvest loads nothing and keeps its validation report"
+  },
+  {
+   "depends_on_ruling": "R-03, R-08, R-11 (R-11 only when the Option B write trigger fires)",
+   "evidence": "SRC-RPT §6 Phase 2 step 6 and §5 gap 6",
+   "id": "F-11",
+   "kill_criterion": "Automating incident-text extraction before the graph has proven useful is explicitly out of scope for the pilot",
+   "links": [
+    "C-10",
+    "C-06"
+   ],
+   "stage": "S2",
+   "title": "Incident harvester (harvesters/incidents.py): hand-written JSON per incident (tracker ID, severity, affected services, timestamps) plus 2-3 reasoning triples (hypothesis tried, mitigation that worked, who knew why) | v1.3 Option B write side (assessment S-05/S-09): after >=3 real incidents AND observed hand-written-JSON friction (or G-03, whichever is later), incident narrative may also be written to a dedicated NeuroStrata namespace — narrative only, facts stay in RDF; namespace content must be rebuildable from harvest artefacts; requires R-11 before the first write; shaped to the 8 already-allowlisted MCP tools (no allowlist change, no redeploy)"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §4.5 and §6 Phase 2 acceptance",
+   "id": "F-12",
+   "kill_criterion": "No workflow engine in the pilot — the pipeline is a single-threaded script by design",
+   "links": [
+    "C-10"
+   ],
+   "stage": "S2",
+   "title": "Harvester operational discipline: sequential load -> enrich -> save; per-source timeouts; a slow downstream degrades the harvest (recorded as a triple) and never blocks it; deployment URI is the dedup key (idempotent reruns)"
+  },
+  {
+   "depends_on_ruling": "R-01, R-02",
+   "evidence": "SRC-RPT §6 Phase 3 (query copied from source)",
+   "id": "F-13",
+   "kill_criterion": "The acceptance test is not that the query runs; it is that it replaces three lookups actually performed in a real incident (source rule)",
+   "links": [
+    "C-01",
+    "C-02"
+   ],
+   "stage": "S3",
+   "title": "Saved SPARQL query (queries/incidents-by-team.rq): 'Which incidents affected applications owned by <team> in <environment>?' — kept under version control, replacing incident tracker + deploy log + ownership doc lookups"
+  },
+  {
+   "depends_on_ruling": "R-05",
+   "evidence": "SRC-RPT §6 Phase 3 (formula, weights, threshold, and window copied verbatim; 0.6 and 10 min are Netflix starting points, adopted explicitly as starting points)",
+   "id": "F-14",
+   "kill_criterion": "A chain stored without its evidence edges is worse than no chain — that is a defect, and the rule is disabled until fixed",
+   "links": [
+    "C-11"
+   ],
+   "stage": "S3",
+   "title": "One correlation rule: Deployment -> LogError (or Deployment -> Incident if no log pipeline yet) for the same Application within 10 minutes; confidence = 0.5 x recency_weight + 0.5 x severity_weight (SEV1 1.0, SEV2 0.7, SEV3 0.4); discard below 0.6; store surviving chains as ops:CorrelationChain with ops:confidence, ops:basedOn evidence edges, ops:generatedBy rule version"
+  },
+  {
+   "depends_on_ruling": "R-05",
+   "evidence": "SRC-RPT §6 Phase 3 step 5 and §9 open question 5",
+   "id": "F-15",
+   "kill_criterion": "If after three real incidents the answer stays 'no, it did not help', correlation stops; the graph remains justified as a single-query lookup (SRC-RPT §8)",
+   "links": [
+    "C-11"
+   ],
+   "stage": "S3",
+   "title": "Calibration log: for each real incident, record whether the chain's hypothesis helped, hurt, or was irrelevant, and whether its confidence felt right"
+  },
+  {
+   "depends_on_ruling": "R-09 (pattern semantics, at Stage 4 design); F-16 third-capability amendment needs its own owner ruling at the read-side trigger",
+   "evidence": "SRC-RPT §6 Phase 4 steps 1-2 and §4.7",
+   "id": "F-16",
+   "kill_criterion": "No crew, no extra specialists, no web search, no direct MELT-backend access in this stage (source rule)",
+   "links": [
+    "C-13",
+    "C-09"
+   ],
+   "stage": "S4",
+   "title": "Single agent (Atomic Agents by default) with exactly two capabilities: (a) run a read-only SPARQL query against the pilot graph — implemented as a schema-aligned tool (the tool's input/output schemas are the contract), (b) return a schema-validated answer object {hypotheses: [{statement, confidence, evidence_uris[], sparql_used}]} as the agent's output schema | v1.3: (i) ContextService PATTERN adoption (assessment S-02) — the agent's context assembly carries a plan with degradation levels (Supported / Partial / Unsupported) as a completeness statement for the approver; semantics pinned per R-09; pattern only, no NeuroStrata runtime dependency. (ii) Option B read side (assessment S-04/S-06) — a THIRD, read-only recall capability (similar-incident narrative retrieval) may be proposed only when Stage 4 opens AND the namespace holds >=10 incident narratives AND a manual spot-check shows known similar pairs ranking top-3; adding it requires a separate owner ruling at that time. The 'exactly two capabilities' wording above is load-bearing discipline and is NOT changed by this amendment. Recalled narrative is never evidence: evidence remains RDF URIs per F-17."
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §4.7 and §6 Phase 4 step 4",
+   "id": "F-17",
+   "kill_criterion": "Fix the tool schema, not the prompt alone, when a URI is invented (source rule)",
+   "links": [
+    "C-13"
+   ],
+   "stage": "S4",
+   "title": "Evidence discipline: every finding must cite graph URIs that came from query results, not from generation; an uncited or invented URI drops the finding and fails the test"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §6 Phase 4 step 3",
+   "id": "F-18",
+   "kill_criterion": "Any write path appearing in this stage reopens the stage gate and requires a fresh owner ruling",
+   "links": [
+    "C-14",
+    "C-13"
+   ],
+   "stage": "S4",
+   "title": "Human-approver gate: the agent proposes and never writes triples, never edits the ontology, never triggers a rollback or deploy; output is a short report the owner approves, amends, or discards. With Atomic Agents this is a manual review step in plain Python — the framework has no native interrupt/checkpoint primitive — which satisfies the gate in this stage because there is no write path at all (there should be no write path in Stage 4)"
+  },
+  {
+   "depends_on_ruling": "R-07",
+   "evidence": "SRC-RPT §7 item 2 and §9 open question 7 (tiebreaker: which one actually runs within an hour, not benchmark claims)",
+   "id": "F-19",
+   "kill_criterion": "If RDFLib in-process still suffices, this feature stays unbuilt",
+   "links": [
+    "C-04",
+    "C-05"
+   ],
+   "stage": "S5",
+   "title": "HTTP SPARQL endpoint decision: add Jena + Fuseki (mature, JVM) or Oxigraph (Rust-native, 0.x) only when a second person or a second tool needs to query over HTTP"
+  },
+  {
+   "depends_on_ruling": "R-04",
+   "evidence": "SRC-RPT §4.3 and §6 Phase 0 step 4 (trigger conditions copied from source)",
+   "id": "F-20",
+   "kill_criterion": "No trigger, no migration",
+   "links": [
+    "C-07",
+    "C-06"
+   ],
+   "stage": "S5",
+   "title": "Backstage graduation: replace the YAML catalog with Backstage only when a written trigger fires (>20 services, >3 teams editing the catalog, or someone asks for a UI to browse ownership); the stable URI scheme makes it a data load, not a remodel"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §4.4 (sizing rule copied from source)",
+   "id": "F-21",
+   "kill_criterion": "Each new signal type enters as one harvester + one correlation rule, never as a stack expansion",
+   "links": [
+    "C-08",
+    "C-10"
+   ],
+   "stage": "S5",
+   "title": "Additional signal harvesters: add Loki (logs) / Tempo (traces) signals when a correlation rule needs a log-error or slow-trace signal that metrics alone cannot supply"
+  },
+  {
+   "depends_on_ruling": "",
+   "evidence": "SRC-RPT §1 (AutoRCA model) and §6 Phase 4 step 5 (explicitly deferred)",
+   "id": "F-22",
+   "kill_criterion": "Autonomous remediation is not in this roadmap at any stage; it is Netflix's 'what comes next', not a pilot target (SRC-RPT §1)",
+   "links": [
+    "C-13",
+    "C-14"
+   ],
+   "stage": "S5",
+   "title": "Multi-specialist agents: additional specialists that each learn only the graph's vocabulary — considered only after the single agent (F-16) has a measured record. This is also where the framework choice is re-opened: Atomic Agents chains agents by schema alignment and offers an orchestrator-agent pattern, while LangGraph offers explicit state graphs, checkpointing, and human-in-the-loop interrupts; pick on the measured Stage 4 record, not on framework fashion"
+  }
+ ],
+ "gates": [
+  {
+   "eval_floor": "L2 (identity-bearing AC-02)",
+   "evidence_required": [
+    "catalog/services.yaml merged via PR",
+    "URI builder tests green (FN-03)",
+    "rejection-log mutation test recorded (FN-04)",
+    "licences.md with R-06 closed (FN-05)",
+    "DECISIONS.md recording R-01 and R-02 in the owner's words (FN-06)"
+   ],
+   "id": "G-01",
+   "name": "Identity gate",
+   "ruling_owner": "owner",
+   "stage": "S0"
+  },
+  {
+   "eval_floor": "L2 (fail-closed validation AC-05)",
+   "evidence_required": [
+    "ontology/ops.ttl and ontology/shapes.ttl merged via PR",
+    "failing fixtures for the severity (AC-05), deployedIn (AC-18), and affects (AC-19) shapes, each shown to fail, plus the ownedBy failure witness in AC-04",
+    "dependency-cap test recorded (AC-06)",
+    "ontology CI check demonstrated red on a non-conforming PR (AC-07)"
+   ],
+   "id": "G-02",
+   "name": "Ontology gate",
+   "ruling_owner": "owner",
+   "stage": "S1"
+  },
+  {
+   "eval_floor": "L2 (fail-closed load AC-09)",
+   "evidence_required": [
+    "two consecutive harvests with identical triple sets (AC-08)",
+    "SHACL refusal drill recorded with its validation report (AC-09)",
+    "unknown-name rejection observed in a live harvest log (AC-02 at field level)",
+    "one incident harvested with its reasoning triples (AC-10)"
+   ],
+   "id": "G-03",
+   "name": "Harvest gate",
+   "ruling_owner": "owner",
+   "stage": "S2"
+  },
+  {
+   "eval_floor": "L3 (field/pilot evidence)",
+   "evidence_required": [
+    "incident note showing the saved query replaced the 3-tool lookup in a real incident (AC-11)",
+    "correlation chain replay evidence with evidence edges (AC-12)",
+    "calibration log entries for the first three real incidents (AC-13)"
+   ],
+   "id": "G-04",
+   "name": "Payoff gate",
+   "ruling_owner": "owner",
+   "stage": "S3"
+  },
+  {
+   "eval_floor": "L2 (evidence and safety ACs)",
+   "evidence_required": [
+    "agent evaluation against the Stage 3 incident: top hypothesis matches the rule chain, all URIs resolve (AC-14)",
+    "no-write-path test recorded; approver gate demonstrated (AC-15)",
+    "context-plan degradation statement present for the agent's context, with the empty-context case never reported as Supported (R-09 semantics)"
+   ],
+   "id": "G-05",
+   "name": "Agent gate",
+   "ruling_owner": "owner",
+   "stage": "S4"
+  },
+  {
+   "eval_floor": "n/a — decision on named evidence",
+   "evidence_required": [
+    "a written trigger for each S5 feature claimed (R-04 counts for F-20, HTTP-consumer need for F-19, signal need for F-21, measured single-agent record for F-22)"
+   ],
+   "id": "G-06",
+   "name": "Scale decision gate (not a build gate)",
+   "ruling_owner": "owner",
+   "stage": "S5"
+  }
+ ],
+ "generated": "2026-11-24",
+ "matrix_version": "1.3",
+ "method": "product-roadmapping skill (capability -> feature -> use case -> acceptance criterion -> function/task -> gate), delivered through the product-pr-workflow lifecycle and the feature-pr-pipeline for originating work",
+ "modules_stage_after_next": [
+  {
+   "id": "FN-07",
+   "links": [
+    "AC-04",
+    "AC-05",
+    "AC-06",
+    "AC-07"
+   ],
+   "stage": "S1",
+   "title": "Module-level only (per depth-grading): ontology authoring (ops.ttl, shapes.ttl), SHACL validation harness (pySHACL CLI wrapper + failing fixtures per shape), ontology CI workflow — task list is derived when S1 becomes the next stage, from landed S0 reality"
+  }
+ ],
+ "pr_slices": [
+  {
+   "branch": "feat/ops-graph-catalog",
+   "covers": [
+    "F-01",
+    "F-02",
+    "F-03",
+    "FN-01",
+    "FN-02",
+    "FN-03",
+    "FN-04"
+   ],
+   "id": "PR-01",
+   "stage": "S0",
+   "title": "feat(ops-graph): authoritative service catalog and URI builder"
+  },
+  {
+   "branch": "docs/ops-graph-licences-decisions",
+   "covers": [
+    "F-04",
+    "FN-05",
+    "FN-06"
+   ],
+   "id": "PR-02",
+   "stage": "S0",
+   "title": "docs(ops-graph): licence re-checks and decision record (R-01, R-02, R-04, R-06)"
+  },
+  {
+   "branch": "feat/ops-graph-ontology",
+   "covers": [
+    "F-05",
+    "F-06",
+    "F-07"
+   ],
+   "id": "PR-03",
+   "stage": "S1",
+   "title": "feat(ontology): five-class ops ontology and SHACL shapes with failing fixtures"
+  },
+  {
+   "branch": "ci/ops-graph-ontology-validation",
+   "covers": [
+    "F-08"
+   ],
+   "id": "PR-04",
+   "stage": "S1",
+   "title": "ci(ops-graph): SHACL validation gate for ontology pull requests"
+  },
+  {
+   "branch": "feat/ops-graph-deployment-harvester",
+   "covers": [
+    "F-09",
+    "F-10",
+    "F-12"
+   ],
+   "id": "PR-05",
+   "stage": "S2",
+   "title": "feat(harvest): deployment harvester with catalog gate, SHACL gate, and Turtle archival"
+  },
+  {
+   "branch": "feat/ops-graph-incident-harvester",
+   "covers": [
+    "F-11"
+   ],
+   "id": "PR-06",
+   "stage": "S2",
+   "title": "feat(harvest): manual-JSON incident harvester with reasoning triples"
+  },
+  {
+   "branch": "feat/ops-graph-incident-query",
+   "covers": [
+    "F-13"
+   ],
+   "id": "PR-07",
+   "stage": "S3",
+   "title": "feat(query): saved SPARQL incidents-by-team query and incident field note"
+  },
+  {
+   "branch": "feat/ops-graph-correlation-rule",
+   "covers": [
+    "F-14",
+    "F-15"
+   ],
+   "id": "PR-08",
+   "stage": "S3",
+   "title": "feat(correlation): deployment-to-signal rule with evidence-backed chains and calibration log"
+  },
+  {
+   "branch": "feat/ops-graph-query-agent",
+   "covers": [
+    "F-16",
+    "F-17",
+    "F-18"
+   ],
+   "id": "PR-09",
+   "stage": "S4",
+   "title": "feat(agent): single evidence-citing SPARQL agent behind the human-approver gate"
+  },
+  {
+   "branch": "(opened only on a G-06 ruling)",
+   "covers": [
+    "F-19",
+    "F-20",
+    "F-21",
+    "F-22"
+   ],
+   "id": "PR-10",
+   "stage": "S5",
+   "title": "One PR per triggered S5 feature; no S5 PR exists before its trigger evidence"
+  }
+ ],
+ "product": "Ontology-Driven Observability — single-operator pilot (ops-graph)",
+ "rulings": [
+  {
+   "blocks": [
+    "F-05",
+    "F-06",
+    "F-13",
+    "AC-04",
+    "AC-11"
+   ],
+   "cheapest_test": "Write the F-13 query both ways against the Phase 1 sample graph; the node version is one extra triple pattern",
+   "id": "R-01",
+   "options": [
+    "Literal (matches the Netflix post's example; simpler queries)",
+    "Team node (one rename = one triple change; better for renames; adds a join)"
+   ],
+   "question": "Team representation: literal string ('Team Bedrock') vs ops:Team node with its own URI?",
+   "recommendation": "Team node — the source already models ops:Team as one of the five classes, and renames are exactly the identity pain this product exists to remove",
+   "status": "OPEN — brief delivered with this roadmap; S1 ACs are drafted against the recommendation and activate at G-01"
+  },
+  {
+   "blocks": [
+    "F-05",
+    "F-13",
+    "AC-11"
+   ],
+   "cheapest_test": "Ask the F-13 question for 'prod in us-east-1' against a one-property model; it cannot be answered precisely",
+   "id": "R-02",
+   "options": [
+    "One property (matches the post's example, which conflates them)",
+    "Two properties: deployedIn (region) and environment (prod/staging)"
+   ],
+   "question": "Environment vocabulary: is deployedIn a region (us-east-1), an environment (prod), or both as two properties?",
+   "recommendation": "Two properties — the source flags the conflation as an ambiguity to separate before the first incident makes it expensive",
+   "status": "OPEN — same handling as R-01"
+  },
+  {
+   "blocks": [
+    "F-11 detail"
+   ],
+   "cheapest_test": "Hand-write the next real incident; if it takes under 10 minutes, automation is not yet worth building",
+   "id": "R-03",
+   "options": [
+    "Hand-written JSON indefinitely (pilot default)",
+    "Tracker API harvester once a named trigger fires"
+   ],
+   "question": "Incident source of truth: which tracker, does it have an API, and when does hand-written JSON stop?",
+   "recommendation": "Hand-written JSON for the pilot; name the migration trigger in DECISIONS.md at G-03",
+   "status": "OPEN — does not block S2; F-11 is built manual-first by design"
+  },
+  {
+   "blocks": [
+    "F-20"
+   ],
+   "cheapest_test": "None needed — the trigger is a counting decision, recorded now so the migration is a decision, not drift",
+   "id": "R-04",
+   "options": [
+    "Source triggers: >20 services, >3 teams editing the catalog, or someone asks for a UI to browse ownership",
+    "A different count set by the owner"
+   ],
+   "question": "Backstage graduation trigger: at what service/team count does the YAML catalog get replaced?",
+   "recommendation": "Adopt the source triggers verbatim and write the numbers into DECISIONS.md at G-01",
+   "status": "OPEN"
+  },
+  {
+   "blocks": [
+    "F-14 calibration values",
+    "F-15"
+   ],
+   "cheapest_test": "The calibration log itself is the test; no separate experiment exists",
+   "id": "R-05",
+   "options": [
+    "Review after the first three real incidents, using the F-15 calibration log",
+    "Keep Netflix's starting values until ten incidents"
+   ],
+   "question": "Correlation calibration: after how many incidents, and with what hit/miss log, do the 0.6 threshold or the 10-minute window move?",
+   "recommendation": "Review after three incidents (matches the F-15 kill criterion and SRC-RPT §8's three-incident test)",
+   "status": "OPEN — starting values are copied from the source and are not the owner's calibration"
+  },
+  {
+   "blocks": [
+    "C-03 adoption",
+    "C-08 adoption",
+    "AC-03"
+   ],
+   "cheapest_test": "F-04 itself",
+   "id": "R-06",
+   "options": [
+    "Close it in S0 via F-04/FN-05 before adoption",
+    "Adopt first, verify later"
+   ],
+   "question": "Licence verification: pySHACL and Prometheus licences were NOT VERIFIED from primary files in the research pass",
+   "recommendation": "Close it in S0 — it is a half-hour read of two licence files, and adopting first is how unverified claims harden into facts",
+   "status": "OPEN — scheduled as S0 work, gate G-01"
+  },
+  {
+   "blocks": [
+    "F-19"
+   ],
+   "cheapest_test": "One-hour timeboxed install of the candidate, timed",
+   "id": "R-07",
+   "options": [
+    "Fuseki",
+    "Oxigraph",
+    "Neither — RDFLib in-process suffices"
+   ],
+   "question": "HTTP endpoint (if ever needed): Jena + Fuseki (mature, JVM-heavy) vs Oxigraph (Rust-native, 0.x)?",
+   "recommendation": "Decide only when a second consumer exists; tiebreaker from the source: whichever actually runs within an hour",
+   "status": "OPEN — S5 only; nothing in S0-S4 depends on it"
+  },
+  {
+   "blocks": [
+    "F-11 detail",
+    "AC-10"
+   ],
+   "cheapest_test": "Hand-write one incident's reasoning triples and try to use them in the next incident",
+   "id": "R-08",
+   "options": [
+    "The source's three: hypothesis tried, mitigation that worked, who knew why",
+    "A wider set (timeline, discarded tools, customer impact narrative)"
+   ],
+   "question": "What counts as 'reasoning' worth storing from an incident?",
+   "recommendation": "Start with the source's three; hand-write them for the next real incident first — if hand-writing feels pointless, the automated pipeline would have been pointless too (SRC-RPT §9.8)",
+   "status": "OPEN — defaults to the source's three until the owner rules otherwise at G-03"
+  },
+  {
+   "id": "R-09",
+   "question": "When the Stage 4 agent assembles context, what do the degradation levels (Supported / Partial / Unsupported) mean — specifically, can an empty context plan ever count as Supported?",
+   "options": [
+    "Pin to the upstream NeuroStrata rule: an empty plan is never Supported (empty => Partial at best; no graph read => Unsupported)",
+    "Adopt fork develop's rule: a plan without graph read is Unsupported, and the empty-plan case follows develop's tests",
+    "Define ops-graph's own semantics from scratch"
+   ],
+   "recommendation": "Pin to the upstream empty-case rule, cited against the upstream/develop conflict (architect assessment SS1.6/F10): the no-evidence case must never read as Supported. The ContextService contract furniture is adopted as a PATTERN only (assessment S-02) — no runtime dependency on either branch.",
+   "cheapest_test": "Write the three degradation cases as fixtures against the Stage 3 incident question and check the empty-context case by hand",
+   "blocks": [
+    "C-13",
+    "F-16",
+    "AC-14",
+    "G-05"
+   ],
+   "status": "OPEN — needed at Stage 4 design time (gate G-05); pattern adoption itself approved by the owner 2026-11-24 as part of the v1.3 amendment"
+  },
+  {
+   "id": "R-10",
+   "question": "If fuzzy entity resolution is added to the enrichers (assessment S-03), what similarity threshold/margin must a candidate name match clear, and who accepts a fuzzy match into the catalog?",
+   "options": [
+    "Embeddings propose, a human accepts: matches above threshold enter a review queue; nothing auto-mints",
+    "Auto-accept above a high threshold with margin over the runner-up; log every acceptance",
+    "No fuzzy resolution ever (exact catalog match only)"
+   ],
+   "recommendation": "Embeddings propose, catalog disposes: threshold + margin gate, human or catalog-owner acceptance, every proposal logged. Trigger for even asking: the F-03 rejection log accumulates >=5 unresolved name misses.",
+   "cheapest_test": "Take the first 5 rejected names from the F-03 log and check whether embedding similarity ranks the intended catalog entry first",
+   "blocks": [
+    "F-03 amendment (S-03)"
+   ],
+   "status": "OPEN — dormant until the S-03 trigger fires (>=5 unresolved name misses in the F-03 rejection log)"
+  },
+  {
+   "id": "R-11",
+   "question": "If incident narrative is stored in a dedicated NeuroStrata namespace beside the RDF graph (assessment S-05/S-09), what are the namespace name, the record split, retention, and naming rules?",
+   "options": [
+    "Dedicated ops namespace; RDF graph = facts of record, namespace = narrative only, rebuildable from harvest artefacts; URI stored as an opaque string in metadata (one cross-reference, builder-written only)",
+    "Narrative in the owner's general namespaces alongside agent memory",
+    "No namespace: narrative stays as triples + Turtle only"
+   ],
+   "recommendation": "The dedicated-namespace split, exactly as assessed: narrative is an index with a good correction UX, never the only copy of anything; Turtle stays the archival form; no vocabulary merging (no memory-type-to-class mapping, no ops URIs as NeuroStrata identities).",
+   "cheapest_test": "Write one real incident's narrative into a scratch namespace and rebuild it from the harvest artefact to prove the rebuild path",
+   "blocks": [
+    "F-11 amendment (Option B write side)"
+   ],
+   "status": "OPEN — needed at G-03 or before the first namespace write, whichever is later; write-side trigger: F-11 has processed >=3 real incidents and hand-written-JSON friction is observed"
+  }
+ ],
+ "run_scope": {
+  "assumptions_copied_from_source": "3-8 services, 1-3 teams, git hosting already in use, one VM (2 vCPU / 4 GB RAM is plenty; thousands of triples, not millions). Time budget from source: roughly one focused weekend to Phase 3, plus one evening for Phase 4. Stop rule from source: if a phase does not replace a real lookup actually performed during a real incident, do not advance to the next phase.",
+  "budget_note": "Priced per product-roadmapping Stage 0: one authoring pass + one independent semantic verification pass; retry cap 2 per round, then escalate to owner",
+  "mode": "Round-gated, lean panel (solo + independent reviewer at verification)"
+ },
+ "sources": {
+  "SRC-NFX": "Netflix TechBlog, 'Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale', 16 Oct 2026",
+  "SRC-RPT": "~/workspace/research/ontology-driven-observability.md — verified OSS shortlist and single-operator pilot (research, 4 Nov 2026)"
+ },
+ "stages": [
+  {
+   "depends_on_ruling": "",
+   "features": [
+    "F-01",
+    "F-02",
+    "F-03",
+    "F-04"
+   ],
+   "gate": "G-01",
+   "id": "S0",
+   "name": "Stage 0 — Identity catalog and frozen conventions",
+   "source_phase": "SRC-RPT §6 Phase 0 (half a day; do not skip)"
+  },
+  {
+   "depends_on_ruling": "R-01, R-02 (drafted against the recommended defaults in the briefs; ACs activate only when G-01 records the owner's ruling — no silent assumption)",
+   "features": [
+    "F-05",
+    "F-06",
+    "F-07",
+    "F-08"
+   ],
+   "gate": "G-02",
+   "id": "S1",
+   "name": "Stage 1 — Minimal ontology and SHACL shapes",
+   "source_phase": "SRC-RPT §6 Phase 1 (half a day)"
+  },
+  {
+   "depends_on_ruling": "R-03 (F-11 detail only)",
+   "features": [
+    "F-09",
+    "F-10",
+    "F-11",
+    "F-12"
+   ],
+   "gate": "G-03",
+   "id": "S2",
+   "name": "Stage 2 — Harvesters, SHACL gate, Turtle archival",
+   "source_phase": "SRC-RPT §6 Phase 2 (one day)"
+  },
+  {
+   "depends_on_ruling": "R-05 (calibration values only; starting values copied from source); R-01, R-02 (via F-13)",
+   "features": [
+    "F-13",
+    "F-14",
+    "F-15"
+   ],
+   "gate": "G-04",
+   "id": "S3",
+   "name": "Stage 3 — One query that replaces a 3-tool lookup, one correlation rule",
+   "source_phase": "SRC-RPT §6 Phase 3 (one day)"
+  },
+  {
+   "depends_on_ruling": "",
+   "features": [
+    "F-16",
+    "F-17",
+    "F-18"
+   ],
+   "gate": "G-05",
+   "id": "S4",
+   "name": "Stage 4 — One evidence-citing agent behind the human-approver gate",
+   "source_phase": "SRC-RPT §6 Phase 4 (one evening; only after Stage 3 earned its keep)"
+  },
+  {
+   "depends_on_ruling": "R-04, R-07",
+   "features": [
+    "F-19",
+    "F-20",
+    "F-21",
+    "F-22"
+   ],
+   "gate": "G-06",
+   "id": "S5",
+   "name": "Stage 5 — Scale options (post-pilot, feature-level only until a stage becomes 'next')",
+   "source_phase": "SRC-RPT §5/§7/§9 graduation paths"
+  }
+ ],
+ "tasks_next_stage": [
+  {
+   "id": "FN-01",
+   "links": [
+    "AC-01"
+   ],
+   "stage": "S0",
+   "title": "Create the ops-graph repo skeleton: ontology/, catalog/, harvesters/, graph/, queries/, correlation/, agents/ (layout copied from SRC-RPT §6)"
+  },
+  {
+   "id": "FN-02",
+   "links": [
+    "AC-01"
+   ],
+   "stage": "S0",
+   "title": "Write catalog/services.yaml with the real 3-8 services (name, owner_team, repo, environments) and a README stating the add-a-service procedure"
+  },
+  {
+   "id": "FN-03",
+   "links": [
+    "AC-01",
+    "AC-02",
+    "AC-17"
+   ],
+   "stage": "S0",
+   "title": "Implement the URI builder (single function, one template per entity kind) with unit tests pinning the exact URI strings"
+  },
+  {
+   "id": "FN-04",
+   "links": [
+    "AC-02"
+   ],
+   "stage": "S0",
+   "title": "Implement catalog lookup + rejection log line in the shared harvester library; mutation-test the gate (bypass lookup -> AC-02 goes red)"
+  },
+  {
+   "id": "FN-05",
+   "links": [
+    "AC-03"
+   ],
+   "stage": "S0",
+   "title": "Licence re-check: open pySHACL and Prometheus primary licence files, write licences.md with licence, source URL, date"
+  },
+  {
+   "id": "FN-06",
+   "links": [
+    "AC-04",
+    "AC-11"
+   ],
+   "stage": "S0",
+   "title": "Record rulings R-01 and R-02 in DECISIONS.md at the G-01 gate review, in the owner's words, before Stage 1 work starts"
+  }
+ ],
+ "use_cases": [
+  {
+   "feature": "F-01",
+   "id": "UC-01",
+   "links": [
+    "F-01"
+   ],
+   "title": "Operator adds a new service to the catalog by editing one YAML file and opening a PR"
+  },
+  {
+   "feature": "F-03",
+   "id": "UC-02",
+   "links": [
+    "F-03",
+    "F-09"
+   ],
+   "title": "A deployment event arrives with a misspelled service name; the harvester emits no Application triple and logs the rejection, surfacing the rename/typo"
+  },
+  {
+   "feature": "F-09",
+   "id": "UC-03",
+   "links": [
+    "F-09",
+    "F-10"
+   ],
+   "title": "A release is deployed; the harvester mints a typed Deployment linked to its Application, commit, environment, and timestamp"
+  },
+  {
+   "feature": "F-11",
+   "id": "UC-04",
+   "links": [
+    "F-11"
+   ],
+   "title": "After an incident, the operator hand-writes its JSON, including the hypothesis tried and the mitigation that worked; the harvester mints the Incident and its reasoning triples"
+  },
+  {
+   "feature": "F-13",
+   "id": "UC-05",
+   "links": [
+    "F-13"
+   ],
+   "title": "During an incident, the operator runs the saved SPARQL query and gets incidents-by-team-and-environment in one step instead of three tool lookups"
+  },
+  {
+   "feature": "F-14",
+   "id": "UC-06",
+   "links": [
+    "F-14",
+    "F-15"
+   ],
+   "title": "A deployment is followed within 10 minutes by an error signal on the same application; the rule stores a CorrelationChain with confidence and evidence edges, read aloud as a hypothesis"
+  },
+  {
+   "feature": "F-16",
+   "id": "UC-07",
+   "links": [
+    "F-16",
+    "F-17",
+    "F-18"
+   ],
+   "title": "The operator asks the agent a root-cause question; it answers with ranked hypotheses, each citing evidence URIs and the SPARQL used, and the operator approves, amends, or discards the report"
+  },
+  {
+   "id": "UC-08",
+   "feature": "F-02",
+   "links": [
+    "F-02"
+   ],
+   "title": "A harvester needs an entity URI; it calls the single builder function and never formats a URI itself"
+  },
+  {
+   "id": "UC-09",
+   "feature": "F-04",
+   "links": [
+    "F-04"
+   ],
+   "title": "Before adopting pySHACL or Prometheus, the operator reads the primary licence file and records it in licences.md"
+  },
+  {
+   "id": "UC-10",
+   "feature": "F-05",
+   "links": [
+    "F-05",
+    "F-06",
+    "F-07",
+    "F-08"
+   ],
+   "title": "A reviewer opens the ontology PR, reads the Turtle, runs the shapes against the sample graph and one failing fixture per shape"
+  },
+  {
+   "id": "UC-11",
+   "feature": "F-12",
+   "links": [
+    "F-12"
+   ],
+   "title": "A harvest runs while one source is down; the harvest completes degraded, records the degradation as a triple, and the next run is unaffected"
+  }
+ ]
+}
