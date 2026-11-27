@@ -21,15 +21,15 @@ Total beads: **126**. Blocking edges: **166**. Traceability edges: **60**.
 | `F-02` → `ops-f02` | S0 | C-06, C-01 | UC-08 | FN-03 | PR-01 | AC-17 | T-17 | G-01 | Every harvester obtains entity identity from one audited URI builder; no component invents its own spelling. |
 | `F-03` → `ops-f03` | S0 | C-06 | UC-02 | FN-03, FN-04 | PR-01 | AC-02 | T-02 | G-01 | Unknown names produce no graph fact and leave an actionable rejection record. |
 | `F-04` → `ops-f04` | S0 | C-03, C-08 | UC-09 | FN-05 | PR-02 | AC-03 | T-03 | G-01 | No pilot component is adopted while its licence remains unverified. |
-| `F-05` → `ops-f05` | S1 | C-01 | UC-10 | FN-06, FN-07 | PR-03 | AC-04, AC-05, AC-06, AC-07, AC-18, AC-19 | T-04, T-05, T-06, T-07, T-18, T-19 | G-02 | Applications, deployments, incidents, teams, and dependencies share one explicit operational vocabulary. |
-| `F-06` → `ops-f06` | S1 | C-01, C-03 | UC-10 | FN-06, FN-07 | PR-03 | AC-04, AC-05, AC-06, AC-07, AC-18, AC-19 | T-04, T-05, T-06, T-07, T-18, T-19 | G-02 | Malformed applications and incidents fail validation with the violated shape named. |
-| `F-07` → `ops-f07` | S1 | C-01, C-10 | UC-10 | FN-06, FN-07 | PR-03 | AC-04, AC-05, AC-06, AC-07, AC-18, AC-19 | T-04, T-05, T-06, T-07, T-18, T-19 | G-02 | Dependency growth stays bounded and every dropped excess edge is visible in the log. |
-| `F-08` → `ops-f08` | S1 | C-03, C-04 | UC-10 | FN-06, FN-07 | PR-04 | AC-04, AC-05, AC-06, AC-07, AC-18, AC-19 | T-04, T-05, T-06, T-07, T-18, T-19 | G-02 | A non-conforming ontology change cannot merge unnoticed. |
-| `F-09` → `ops-f09` | S2 | C-10, C-02, C-06 | UC-02, UC-03 | FN-03, FN-04 | PR-05 | AC-02, AC-08, AC-09 | T-02, T-08, T-09 | G-03 | A release event becomes a typed deployment connected to its application, commit, environment, and time. |
+| `F-05` → `ops-f05` | S1 | C-01 | UC-10 | FN-07 | PR-03 | AC-04, AC-05, AC-06, AC-07, AC-18, AC-19 | T-04, T-05, T-06, T-07, T-18, T-19 | G-02 | Applications, deployments, incidents, teams, and dependencies share one explicit operational vocabulary. |
+| `F-06` → `ops-f06` | S1 | C-01, C-03 | UC-10 | FN-07 | PR-03 | AC-04, AC-05, AC-06, AC-07, AC-18, AC-19 | T-04, T-05, T-06, T-07, T-18, T-19 | G-02 | Malformed applications and incidents fail validation with the violated shape named. |
+| `F-07` → `ops-f07` | S1 | C-01, C-10 | UC-10 | FN-07 | PR-03 | AC-04, AC-05, AC-06, AC-07, AC-18, AC-19 | T-04, T-05, T-06, T-07, T-18, T-19 | G-02 | Dependency growth stays bounded and every dropped excess edge is visible in the log. |
+| `F-08` → `ops-f08` | S1 | C-03, C-04 | UC-10 | FN-07 | PR-04 | AC-04, AC-05, AC-06, AC-07, AC-18, AC-19 | T-04, T-05, T-06, T-07, T-18, T-19 | G-02 | A non-conforming ontology change cannot merge unnoticed. |
+| `F-09` → `ops-f09` | S2 | C-10, C-02, C-06 | UC-02, UC-03 | Feature bead | PR-05 | AC-02, AC-08, AC-09 | T-02, T-08, T-09 | G-03 | A release event becomes a typed deployment connected to its application, commit, environment, and time. |
 | `F-10` → `ops-f10` | S2 | C-03, C-02 | UC-03 | Feature bead | PR-05 | AC-08, AC-09 | T-08, T-09 | G-03 | Only SHACL-conforming harvests load, and every accepted harvest remains diffable as Turtle. |
 | `F-11` → `ops-f11` | S2 | C-10, C-06 | UC-04 | Feature bead | PR-06 | AC-10 | T-10 | G-03 | Incident facts and human reasoning are captured together without silent loss. |
 | `F-12` → `ops-f12` | S2 | C-10 | UC-11 | Feature bead | PR-05 | AC-16 | T-16 | G-03 | A slow or unavailable source degrades a harvest visibly instead of blocking or corrupting it. |
-| `F-13` → `ops-f13` | S3 | C-01, C-02 | UC-05 | FN-06 | PR-07 | AC-11 | T-11 | G-04 | The operator answers the pilot incident question in one saved query instead of three tool lookups. |
+| `F-13` → `ops-f13` | S3 | C-01, C-02 | UC-05 | Feature bead | PR-07 | AC-11 | T-11 | G-04 | The operator answers the pilot incident question in one saved query instead of three tool lookups. |
 | `F-14` → `ops-f14` | S3 | C-11 | UC-06 | Feature bead | PR-08 | AC-12, AC-13 | T-12, T-13 | G-04 | A qualifying deployment-to-signal pair becomes a confidence-scored chain with inspectable evidence. |
 | `F-15` → `ops-f15` | S3 | C-11 | UC-06 | Feature bead | PR-08 | AC-12, AC-13 | T-12, T-13 | G-04 | The first real incidents show whether correlation helped, hurt, or was irrelevant, and whether confidence was calibrated. |
 | `F-16` → `ops-f16` | S4 | C-13, C-09 | UC-07 | Feature bead | PR-09 | AC-14, AC-15 | T-14, T-15 | G-05 | The agent returns a schema-valid root-cause answer using only its read-only SPARQL capability and declared context plan. |
@@ -70,3 +70,7 @@ bd graph
 ```
 
 Stage 0 is the only stage with a full function/task decomposition. Stage 1 has a module-level task. Later work is held at feature level until its stage becomes next, matching the roadmap's depth-grading rule.
+
+---
+
+Authored by Musebot-Astro.

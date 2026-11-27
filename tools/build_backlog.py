@@ -219,7 +219,7 @@ def main():
     for ac in matrix["acceptance_criteria"]:
         ac_to_features[ac["id"]] = ucs[ac["use_case"]]["links"]
     for row in enriched_features:
-        row["function_tasks"] = [tid for tid, t in tasks.items() if row["id"] in {fid for acid in t.get("links", []) for fid in ac_to_features.get(acid, [])}]
+        row["function_tasks"] = [tid for tid, t in tasks.items() if t.get("stage") == row["stage"] and row["id"] in {fid for acid in t.get("links", []) for fid in ac_to_features.get(acid, [])}]
 
     enriched_stages = []
     for s in matrix["stages"]:
@@ -334,7 +334,7 @@ def main():
         node(key, c["id"], f"{c['id']} — {c['title']}", "task", parent=product_key,
              priority=2, status="deferred" if c["status"] == "UNVERIFIED" else "pinned",
              labels=["capability", c["status"].lower(), "traceability"],
-             description=section("Capability", c["title"]) + "\n\n" + section("Status", c["status"]) + "\n\n" + section("Evidence", c["evidence"]) + "\n\n" + section("Use rule", "Only VERIFIED or DEFINED capabilities may seed features. UNVERIFIED capabilities are listed and never built on."),
+             description=section("Capability", c["title"]) + "\n\n" + section("Status", c["status"]) + "\n\n" + section("Evidence", c["evidence"]) + "\n\n" + section("Use rule", "Only VERIFIED or DEFINED capabilities may seed features. UNVERIFIED capabilities are listed and never built on.") + ("\n\n" + section("Adoption gating", f"Adoption or activation of this capability is subject to {c['depends_on_ruling']}. This bead is a reference record only: it blocks nothing, and the ruling gates the adopting feature, not this record.") if c.get("depends_on_ruling") else ""),
              acceptance="The capability remains traceable to its evidence and status; a status change requires new evidence and a matrix amendment.",
              metadata={"source_id": c["id"], "status": c["status"], "evidence": c["evidence"]})
 
@@ -395,7 +395,7 @@ def main():
         node(key, a["id"], f"{a['id']} — Verify: {a['check']}", "task", parent=feature_keys[primary_feature],
              priority=1 if a["eval_level"] == "L2" else 2,
              labels=["acceptance-criterion", "eval", a["eval_level"].lower(), feats[primary_feature]["stage"].lower()],
-             description=section("Criterion", a["check"]) + "\n\n" + section("Failure witness", a["failure_witness"]) + "\n\n" + section("Eval level", a["eval_level"]) + "\n\n" + section("Behaviour", a["use_case"]) + "\n\n" + section("Ruling dependency", a.get("depends_on_ruling") or "None."),
+             description=section("Criterion", a["check"]) + "\n\n" + section("Failure witness", a["failure_witness"]) + "\n\n" + section("Eval level", a["eval_level"]) + "\n\n" + section("Behaviour", a["use_case"]) + "\n\n" + section("Ruling dependency", a.get("depends_on_ruling") or "None.") + ("\n\n" + section("Source note", a["note"]) if a.get("note") else ""),
              acceptance=a["check"],
              metadata={"source_id": a["id"], "use_case": a["use_case"], "eval_level": a["eval_level"], "failure_witness": a["failure_witness"], "test": test_by_ac[a["id"]]})
         edge(key, "test-" + test_by_ac[a["id"]].lower().replace("-", ""), "blocks")
@@ -413,7 +413,7 @@ def main():
         node(key, t["id"], f"{t['id']} — {t['type']} for {t['acceptance_criterion']}", "task", parent=feature_keys[primary_feature],
              priority=1 if t["eval_level"] == "L2" else 2,
              labels=["test", "eval", t["eval_level"].lower(), "verification"],
-             description=section("Procedure", t["procedure"]) + "\n\n" + section("Pass condition", t["pass_condition"]) + "\n\n" + section("Fail condition", t["fail_condition"]) + "\n\n" + section("Evidence artifact", t["evidence_artifact"]),
+             description=section("Procedure", t["procedure"]) + "\n\n" + section("Pass condition", t["pass_condition"]) + "\n\n" + section("Fail condition", t["fail_condition"]) + "\n\n" + section("Evidence artifact", t["evidence_artifact"]) + ("\n\n" + section("Non-vacuity / source note", acs[t["acceptance_criterion"]]["note"]) if acs[t["acceptance_criterion"]].get("note") else ""),
              acceptance=f"Produce the named evidence artifact. The test passes only if the pass condition holds and the fail condition is demonstrably detectable where the eval level requires a mutation, negative fixture, or drill.",
              metadata={"source_id": t["id"], "acceptance_criterion": t["acceptance_criterion"], "test_type": t["type"], "eval_level": t["eval_level"]})
         edge(key, uc_keys[ac["use_case"]], "blocks")
@@ -532,7 +532,7 @@ def main():
         lines.append(f"- `{r['id']}` → `{bead_id(r['id'])}` — {r['question']}")
     for g in matrix["gates"]:
         lines.append(f"- `{g['id']}` → `{bead_id(g['id'])}` — {g['name']} ({g['stage']})")
-    lines += ["", "## Working the backlog", "", "```bash", "bd ready", "bd blocked", "bd show <bead-id>", "bd graph", "```", "", "Stage 0 is the only stage with a full function/task decomposition. Stage 1 has a module-level task. Later work is held at feature level until its stage becomes next, matching the roadmap's depth-grading rule.", ""]
+    lines += ["", "## Working the backlog", "", "```bash", "bd ready", "bd blocked", "bd show <bead-id>", "bd graph", "```", "", "Stage 0 is the only stage with a full function/task decomposition. Stage 1 has a module-level task. Later work is held at feature level until its stage becomes next, matching the roadmap's depth-grading rule.", "", "---", "", "Authored by Musebot-Astro.", ""]
     BACKLOG_MD.write_text("\n".join(lines))
 
     # ---- Roadmap markdown ----
@@ -554,7 +554,7 @@ def main():
     for rid in ["R-01", "R-02", "R-06", "R-09"]:
         r = rulings[rid]
         rl.append(f"- **{rid}:** {r['question']} Recommendation: {r['recommendation']}")
-    rl += ["", "## Negative space", "", "The roadmap records 16 considered-and-killed options, including an off-the-shelf AutoRCA assumption, labelled-property-graph stores, literal ContextService reuse, deep NeuroStrata integration, and NeuroStrata as system of record. They remain in the execution matrix so the decisions are not reopened by accident.", ""]
+    rl += ["", "## Negative space", "", "The roadmap records 16 considered-and-killed options, including an off-the-shelf AutoRCA assumption, labelled-property-graph stores, literal ContextService reuse, deep NeuroStrata integration, and NeuroStrata as system of record. They remain in the execution matrix so the decisions are not reopened by accident.", "", "---", "", "Authored by Musebot-Astro.", ""]
     ROADMAP_MD.write_text("\n".join(rl))
 
     # ---- HTML rendering ----

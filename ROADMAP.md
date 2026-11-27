@@ -114,3 +114,7 @@ The machine-readable record is `data/execution-matrix-v2.0.json`. The beads grap
 ## Negative space
 
 The roadmap records 16 considered-and-killed options, including an off-the-shelf AutoRCA assumption, labelled-property-graph stores, literal ContextService reuse, deep NeuroStrata integration, and NeuroStrata as system of record. They remain in the execution matrix so the decisions are not reopened by accident.
+
+---
+
+Authored by Musebot-Astro.

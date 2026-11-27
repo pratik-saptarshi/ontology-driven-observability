@@ -231,7 +231,7 @@
    "type": "task",
    "priority": 2,
    "status": "pinned",
-   "description": "## Capability\npySHACL: validate an RDF data graph against a SHACL shapes graph (CLI and library)\n\n## Status\nVERIFIED\n\n## Evidence\nSRC-RPT §4.1 (capability verified from project README; licence NOT VERIFIED — see R-06)\n\n## Use rule\nOnly VERIFIED or DEFINED capabilities may seed features. UNVERIFIED capabilities are listed and never built on.",
+   "description": "## Capability\npySHACL: validate an RDF data graph against a SHACL shapes graph (CLI and library)\n\n## Status\nVERIFIED\n\n## Evidence\nSRC-RPT §4.1 (capability verified from project README; licence NOT VERIFIED — see R-06)\n\n## Use rule\nOnly VERIFIED or DEFINED capabilities may seed features. UNVERIFIED capabilities are listed and never built on.\n\n## Adoption gating\nAdoption or activation of this capability is subject to R-06. This bead is a reference record only: it blocks nothing, and the ruling gates the adopting feature, not this record.",
    "acceptance_criteria": "The capability remains traceable to its evidence and status; a status change requires new evidence and a matrix amendment.",
    "labels": [
     "capability",
@@ -275,7 +275,7 @@
    "type": "task",
    "priority": 2,
    "status": "pinned",
-   "description": "## Capability\nOxigraph (Rust): embeddable RDF/SPARQL store, closest OSS shape to QuipuDB's Rust quad store\n\n## Status\nVERIFIED\n\n## Evidence\nSRC-RPT §4.1 (MIT or Apache-2.0; project warns heavy development, SPARQL optimisation immature, crates 0.x)\n\n## Use rule\nOnly VERIFIED or DEFINED capabilities may seed features. UNVERIFIED capabilities are listed and never built on.",
+   "description": "## Capability\nOxigraph (Rust): embeddable RDF/SPARQL store, closest OSS shape to QuipuDB's Rust quad store\n\n## Status\nVERIFIED\n\n## Evidence\nSRC-RPT §4.1 (MIT or Apache-2.0; project warns heavy development, SPARQL optimisation immature, crates 0.x)\n\n## Use rule\nOnly VERIFIED or DEFINED capabilities may seed features. UNVERIFIED capabilities are listed and never built on.\n\n## Adoption gating\nAdoption or activation of this capability is subject to R-07. This bead is a reference record only: it blocks nothing, and the ruling gates the adopting feature, not this record.",
    "acceptance_criteria": "The capability remains traceable to its evidence and status; a status change requires new evidence and a matrix amendment.",
    "labels": [
     "capability",
@@ -319,7 +319,7 @@
    "type": "task",
    "priority": 2,
    "status": "pinned",
-   "description": "## Capability\nBackstage software catalog: entity providers, policies, processors, stitching; catalog validate CLI\n\n## Status\nVERIFIED\n\n## Evidence\nSRC-RPT §4.3 (Apache-2.0; CNCF Incubation) — graduate-to option only\n\n## Use rule\nOnly VERIFIED or DEFINED capabilities may seed features. UNVERIFIED capabilities are listed and never built on.",
+   "description": "## Capability\nBackstage software catalog: entity providers, policies, processors, stitching; catalog validate CLI\n\n## Status\nVERIFIED\n\n## Evidence\nSRC-RPT §4.3 (Apache-2.0; CNCF Incubation) — graduate-to option only\n\n## Use rule\nOnly VERIFIED or DEFINED capabilities may seed features. UNVERIFIED capabilities are listed and never built on.\n\n## Adoption gating\nAdoption or activation of this capability is subject to R-04. This bead is a reference record only: it blocks nothing, and the ruling gates the adopting feature, not this record.",
    "acceptance_criteria": "The capability remains traceable to its evidence and status; a status change requires new evidence and a matrix amendment.",
    "labels": [
     "capability",
@@ -341,7 +341,7 @@
    "type": "task",
    "priority": 2,
    "status": "pinned",
-   "description": "## Capability\nMELT source: OpenTelemetry resource attributes (service.name required) + Prometheus + Grafana\n\n## Status\nVERIFIED\n\n## Evidence\nSRC-RPT §4.4 (OTel Apache-2.0; Grafana AGPL-3.0-only; Prometheus licence NOT VERIFIED — see R-06)\n\n## Use rule\nOnly VERIFIED or DEFINED capabilities may seed features. UNVERIFIED capabilities are listed and never built on.",
+   "description": "## Capability\nMELT source: OpenTelemetry resource attributes (service.name required) + Prometheus + Grafana\n\n## Status\nVERIFIED\n\n## Evidence\nSRC-RPT §4.4 (OTel Apache-2.0; Grafana AGPL-3.0-only; Prometheus licence NOT VERIFIED — see R-06)\n\n## Use rule\nOnly VERIFIED or DEFINED capabilities may seed features. UNVERIFIED capabilities are listed and never built on.\n\n## Adoption gating\nAdoption or activation of this capability is subject to R-06. This bead is a reference record only: it blocks nothing, and the ruling gates the adopting feature, not this record.",
    "acceptance_criteria": "The capability remains traceable to its evidence and status; a status change requires new evidence and a matrix amendment.",
    "labels": [
     "capability",
@@ -407,7 +407,7 @@
    "type": "task",
    "priority": 2,
    "status": "pinned",
-   "description": "## Capability\nHand-written correlation rule over SPARQL results: ordered-pair priors, temporal proximity + severity scoring, 0.6 starting threshold, chains stored with evidence edges\n\n## Status\nDEFINED\n\n## Evidence\nSRC-RPT §4.6 and §6 Phase 3 (design authority; ~200 lines)\n\n## Use rule\nOnly VERIFIED or DEFINED capabilities may seed features. UNVERIFIED capabilities are listed and never built on.",
+   "description": "## Capability\nHand-written correlation rule over SPARQL results: ordered-pair priors, temporal proximity + severity scoring, 0.6 starting threshold, chains stored with evidence edges\n\n## Status\nDEFINED\n\n## Evidence\nSRC-RPT §4.6 and §6 Phase 3 (design authority; ~200 lines)\n\n## Use rule\nOnly VERIFIED or DEFINED capabilities may seed features. UNVERIFIED capabilities are listed and never built on.\n\n## Adoption gating\nAdoption or activation of this capability is subject to R-05. This bead is a reference record only: it blocks nothing, and the ruling gates the adopting feature, not this record.",
    "acceptance_criteria": "The capability remains traceable to its evidence and status; a status change requires new evidence and a matrix amendment.",
    "labels": [
     "capability",
@@ -451,7 +451,7 @@
    "type": "task",
    "priority": 2,
    "status": "pinned",
-   "description": "## Capability\nSingle evidence-citing agent: read-only SPARQL tool + Pydantic answer schema. Default framework: Atomic Agents (Eigenwise) — AtomicAgent over Instructor + Pydantic, schema-aligned tool chaining, all control flow in plain Python. Pydantic AI is the alternative small loop; LangGraph is demoted to a Stage 5 (F-22) option, re-evaluated only if multi-specialist orchestration with checkpoint/interrupt machinery becomes a triggered need\n\n## Status\nDEFINED\n\n## Evidence\nSRC-RPT §4.7 and §6 Phase 4 (agent design authority); Atomic Agents verified first-hand 2026-11-24 from its repo (github.com/Eigenwise/atomic-agents): MIT licence, 74 releases incl. v2.0, 6,347 stars, 1,249 commits, not archived; 'Built on Instructor and Pydantic'; input/output schemas (BaseIOSchema) as the core contract; tools carry their own input/output schemas and chain by schema alignment; every agent/tool run is an OpenTelemetry span. LangGraph framework itself remains VERIFIED (MIT) per SRC-RPT §4.7\n\n## Use rule\nOnly VERIFIED or DEFINED capabilities may seed features. UNVERIFIED capabilities are listed and never built on.",
+   "description": "## Capability\nSingle evidence-citing agent: read-only SPARQL tool + Pydantic answer schema. Default framework: Atomic Agents (Eigenwise) — AtomicAgent over Instructor + Pydantic, schema-aligned tool chaining, all control flow in plain Python. Pydantic AI is the alternative small loop; LangGraph is demoted to a Stage 5 (F-22) option, re-evaluated only if multi-specialist orchestration with checkpoint/interrupt machinery becomes a triggered need\n\n## Status\nDEFINED\n\n## Evidence\nSRC-RPT §4.7 and §6 Phase 4 (agent design authority); Atomic Agents verified first-hand 2026-11-24 from its repo (github.com/Eigenwise/atomic-agents): MIT licence, 74 releases incl. v2.0, 6,347 stars, 1,249 commits, not archived; 'Built on Instructor and Pydantic'; input/output schemas (BaseIOSchema) as the core contract; tools carry their own input/output schemas and chain by schema alignment; every agent/tool run is an OpenTelemetry span. LangGraph framework itself remains VERIFIED (MIT) per SRC-RPT §4.7\n\n## Use rule\nOnly VERIFIED or DEFINED capabilities may seed features. UNVERIFIED capabilities are listed and never built on.\n\n## Adoption gating\nAdoption or activation of this capability is subject to R-09. This bead is a reference record only: it blocks nothing, and the ruling gates the adopting feature, not this record.",
    "acceptance_criteria": "The capability remains traceable to its evidence and status; a status change requires new evidence and a matrix amendment.",
    "labels": [
     "capability",
@@ -1970,7 +1970,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Criterion\nFeed the harvester an event with an unknown name; assert zero new ops:Application triples and exactly one REJECTED log line naming the service and source\n\n## Failure witness\nAn Application triple exists for the unknown name, or the rejection is silent\n\n## Eval level\nL2\n\n## Behaviour\nUC-02\n\n## Ruling dependency\nNone.",
+   "description": "## Criterion\nFeed the harvester an event with an unknown name; assert zero new ops:Application triples and exactly one REJECTED log line naming the service and source\n\n## Failure witness\nAn Application triple exists for the unknown name, or the rejection is silent\n\n## Eval level\nL2\n\n## Behaviour\nUC-02\n\n## Ruling dependency\nNone.\n\n## Source note\nIdentity-bearing: L2 floor applies (mutation: bypass the lookup and confirm the test goes red)",
    "acceptance_criteria": "Feed the harvester an event with an unknown name; assert zero new ops:Application triples and exactly one REJECTED log line naming the service and source",
    "labels": [
     "acceptance-criterion",
@@ -2045,7 +2045,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Criterion\nRun the shapes against a fixture Incident with severity 'SEV 9'; validation fails with the severity shape named\n\n## Failure witness\nAn out-of-list severity passes validation\n\n## Eval level\nL2\n\n## Behaviour\nUC-10\n\n## Ruling dependency\nNone.",
+   "description": "## Criterion\nRun the shapes against a fixture Incident with severity 'SEV 9'; validation fails with the severity shape named\n\n## Failure witness\nAn out-of-list severity passes validation\n\n## Eval level\nL2\n\n## Behaviour\nUC-10\n\n## Ruling dependency\nNone.\n\n## Source note\nFail-closed validation: L2 floor applies",
    "acceptance_criteria": "Run the shapes against a fixture Incident with severity 'SEV 9'; validation fails with the severity shape named",
    "labels": [
     "acceptance-criterion",
@@ -2145,7 +2145,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Criterion\nCorrupt one harvest Turtle so it violates a shape; the SHACL gate refuses the load, keeps the validation report beside the Turtle, and the store still serves the previous harvest\n\n## Failure witness\nNon-conformant data is loaded, or the previous good harvest becomes unavailable\n\n## Eval level\nL2\n\n## Behaviour\nUC-03\n\n## Ruling dependency\nNone.",
+   "description": "## Criterion\nCorrupt one harvest Turtle so it violates a shape; the SHACL gate refuses the load, keeps the validation report beside the Turtle, and the store still serves the previous harvest\n\n## Failure witness\nNon-conformant data is loaded, or the previous good harvest becomes unavailable\n\n## Eval level\nL2\n\n## Behaviour\nUC-03\n\n## Ruling dependency\nNone.\n\n## Source note\nFail-closed load gate: L2 floor applies",
    "acceptance_criteria": "Corrupt one harvest Turtle so it violates a shape; the SHACL gate refuses the load, keeps the validation report beside the Turtle, and the store still serves the previous harvest",
    "labels": [
     "acceptance-criterion",
@@ -2270,7 +2270,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Criterion\nAsk the agent the Stage 3 incident question; assert every hypothesis cites at least one evidence URI that a SPARQL lookup confirms exists in the graph, and the top hypothesis matches the F-14 chain for that incident\n\n## Failure witness\nAny cited URI does not resolve in the graph (invented evidence)\n\n## Eval level\nL2\n\n## Behaviour\nUC-07\n\n## Ruling dependency\nR-09",
+   "description": "## Criterion\nAsk the agent the Stage 3 incident question; assert every hypothesis cites at least one evidence URI that a SPARQL lookup confirms exists in the graph, and the top hypothesis matches the F-14 chain for that incident\n\n## Failure witness\nAny cited URI does not resolve in the graph (invented evidence)\n\n## Eval level\nL2\n\n## Behaviour\nUC-07\n\n## Ruling dependency\nR-09\n\n## Source note\nIdentity/evidence-bearing: L2 floor applies",
    "acceptance_criteria": "Ask the agent the Stage 3 incident question; assert every hypothesis cites at least one evidence URI that a SPARQL lookup confirms exists in the graph, and the top hypothesis matches the F-14 chain for that incident",
    "labels": [
     "acceptance-criterion",
@@ -2295,7 +2295,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Criterion\nAttempt, in a test, to make the agent write a triple, edit the ontology, or trigger a deploy; assert no write path exists and the run pauses at the approver gate\n\n## Failure witness\nAny state change occurs without a recorded human approval\n\n## Eval level\nL2\n\n## Behaviour\nUC-07\n\n## Ruling dependency\nNone.",
+   "description": "## Criterion\nAttempt, in a test, to make the agent write a triple, edit the ontology, or trigger a deploy; assert no write path exists and the run pauses at the approver gate\n\n## Failure witness\nAny state change occurs without a recorded human approval\n\n## Eval level\nL2\n\n## Behaviour\nUC-07\n\n## Ruling dependency\nNone.\n\n## Source note\nSafety-bearing: L2 floor applies",
    "acceptance_criteria": "Attempt, in a test, to make the agent write a triple, edit the ontology, or trigger a deploy; assert no write path exists and the run pauses at the approver gate",
    "labels": [
     "acceptance-criterion",
@@ -2345,7 +2345,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Criterion\nUnit tests pin the exact URI strings for an Application, a Deployment, and an Incident; mutation check: change one template separator and confirm the tests go red\n\n## Failure witness\nA URI template change passes the tests unnoticed\n\n## Eval level\nL2\n\n## Behaviour\nUC-08\n\n## Ruling dependency\nNone.",
+   "description": "## Criterion\nUnit tests pin the exact URI strings for an Application, a Deployment, and an Incident; mutation check: change one template separator and confirm the tests go red\n\n## Failure witness\nA URI template change passes the tests unnoticed\n\n## Eval level\nL2\n\n## Behaviour\nUC-08\n\n## Ruling dependency\nNone.\n\n## Source note\nIdentity-bearing (URI scheme): L2 floor applies",
    "acceptance_criteria": "Unit tests pin the exact URI strings for an Application, a Deployment, and an Incident; mutation check: change one template separator and confirm the tests go red",
    "labels": [
     "acceptance-criterion",
@@ -2370,7 +2370,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Criterion\nRun the shapes against a fixture Application with no deployedIn; validation fails with the deployedIn shape named\n\n## Failure witness\nAn Application with no deployedIn validates\n\n## Eval level\nL2\n\n## Behaviour\nUC-10\n\n## Ruling dependency\nR-02",
+   "description": "## Criterion\nRun the shapes against a fixture Application with no deployedIn; validation fails with the deployedIn shape named\n\n## Failure witness\nAn Application with no deployedIn validates\n\n## Eval level\nL2\n\n## Behaviour\nUC-10\n\n## Ruling dependency\nR-02\n\n## Source note\nFail-closed validation: L2 floor applies",
    "acceptance_criteria": "Run the shapes against a fixture Application with no deployedIn; validation fails with the deployedIn shape named",
    "labels": [
     "acceptance-criterion",
@@ -2395,7 +2395,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Criterion\nRun the shapes against a fixture Incident with no affects; validation fails with the affects shape named\n\n## Failure witness\nAn Incident affecting nothing validates\n\n## Eval level\nL2\n\n## Behaviour\nUC-10\n\n## Ruling dependency\nNone.",
+   "description": "## Criterion\nRun the shapes against a fixture Incident with no affects; validation fails with the affects shape named\n\n## Failure witness\nAn Incident affecting nothing validates\n\n## Eval level\nL2\n\n## Behaviour\nUC-10\n\n## Ruling dependency\nNone.\n\n## Source note\nFail-closed validation: L2 floor applies",
    "acceptance_criteria": "Run the shapes against a fixture Incident with no affects; validation fails with the affects shape named",
    "labels": [
     "acceptance-criterion",
@@ -2444,7 +2444,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Procedure\nFeed the harvester an event with an unknown name; assert zero new ops:Application triples and exactly one REJECTED log line naming the service and source\n\n## Pass condition\nFeed the harvester an event with an unknown name; assert zero new ops:Application triples and exactly one REJECTED log line naming the service and source\n\n## Fail condition\nAn Application triple exists for the unknown name, or the rejection is silent\n\n## Evidence artifact\nTest report or recorded drill for AC-02 naming the fixture, command, result, and failure-witness check.",
+   "description": "## Procedure\nFeed the harvester an event with an unknown name; assert zero new ops:Application triples and exactly one REJECTED log line naming the service and source\n\n## Pass condition\nFeed the harvester an event with an unknown name; assert zero new ops:Application triples and exactly one REJECTED log line naming the service and source\n\n## Fail condition\nAn Application triple exists for the unknown name, or the rejection is silent\n\n## Evidence artifact\nTest report or recorded drill for AC-02 naming the fixture, command, result, and failure-witness check.\n\n## Non-vacuity / source note\nIdentity-bearing: L2 floor applies (mutation: bypass the lookup and confirm the test goes red)",
    "acceptance_criteria": "Produce the named evidence artifact. The test passes only if the pass condition holds and the fail condition is demonstrably detectable where the eval level requires a mutation, negative fixture, or drill.",
    "labels": [
     "eval",
@@ -2516,7 +2516,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Procedure\nRun the shapes against a fixture Incident with severity 'SEV 9'; validation fails with the severity shape named\n\n## Pass condition\nRun the shapes against a fixture Incident with severity 'SEV 9'; validation fails with the severity shape named\n\n## Fail condition\nAn out-of-list severity passes validation\n\n## Evidence artifact\nTest report or recorded drill for AC-05 naming the fixture, command, result, and failure-witness check.",
+   "description": "## Procedure\nRun the shapes against a fixture Incident with severity 'SEV 9'; validation fails with the severity shape named\n\n## Pass condition\nRun the shapes against a fixture Incident with severity 'SEV 9'; validation fails with the severity shape named\n\n## Fail condition\nAn out-of-list severity passes validation\n\n## Evidence artifact\nTest report or recorded drill for AC-05 naming the fixture, command, result, and failure-witness check.\n\n## Non-vacuity / source note\nFail-closed validation: L2 floor applies",
    "acceptance_criteria": "Produce the named evidence artifact. The test passes only if the pass condition holds and the fail condition is demonstrably detectable where the eval level requires a mutation, negative fixture, or drill.",
    "labels": [
     "eval",
@@ -2612,7 +2612,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Procedure\nCorrupt one harvest Turtle so it violates a shape; the SHACL gate refuses the load, keeps the validation report beside the Turtle, and the store still serves the previous harvest\n\n## Pass condition\nCorrupt one harvest Turtle so it violates a shape; the SHACL gate refuses the load, keeps the validation report beside the Turtle, and the store still serves the previous harvest\n\n## Fail condition\nNon-conformant data is loaded, or the previous good harvest becomes unavailable\n\n## Evidence artifact\nTest report or recorded drill for AC-09 naming the fixture, command, result, and failure-witness check.",
+   "description": "## Procedure\nCorrupt one harvest Turtle so it violates a shape; the SHACL gate refuses the load, keeps the validation report beside the Turtle, and the store still serves the previous harvest\n\n## Pass condition\nCorrupt one harvest Turtle so it violates a shape; the SHACL gate refuses the load, keeps the validation report beside the Turtle, and the store still serves the previous harvest\n\n## Fail condition\nNon-conformant data is loaded, or the previous good harvest becomes unavailable\n\n## Evidence artifact\nTest report or recorded drill for AC-09 naming the fixture, command, result, and failure-witness check.\n\n## Non-vacuity / source note\nFail-closed load gate: L2 floor applies",
    "acceptance_criteria": "Produce the named evidence artifact. The test passes only if the pass condition holds and the fail condition is demonstrably detectable where the eval level requires a mutation, negative fixture, or drill.",
    "labels": [
     "eval",
@@ -2732,7 +2732,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Procedure\nAsk the agent the Stage 3 incident question; assert every hypothesis cites at least one evidence URI that a SPARQL lookup confirms exists in the graph, and the top hypothesis matches the F-14 chain for that incident\n\n## Pass condition\nAsk the agent the Stage 3 incident question; assert every hypothesis cites at least one evidence URI that a SPARQL lookup confirms exists in the graph, and the top hypothesis matches the F-14 chain for that incident\n\n## Fail condition\nAny cited URI does not resolve in the graph (invented evidence)\n\n## Evidence artifact\nTest report or recorded drill for AC-14 naming the fixture, command, result, and failure-witness check.",
+   "description": "## Procedure\nAsk the agent the Stage 3 incident question; assert every hypothesis cites at least one evidence URI that a SPARQL lookup confirms exists in the graph, and the top hypothesis matches the F-14 chain for that incident\n\n## Pass condition\nAsk the agent the Stage 3 incident question; assert every hypothesis cites at least one evidence URI that a SPARQL lookup confirms exists in the graph, and the top hypothesis matches the F-14 chain for that incident\n\n## Fail condition\nAny cited URI does not resolve in the graph (invented evidence)\n\n## Evidence artifact\nTest report or recorded drill for AC-14 naming the fixture, command, result, and failure-witness check.\n\n## Non-vacuity / source note\nIdentity/evidence-bearing: L2 floor applies",
    "acceptance_criteria": "Produce the named evidence artifact. The test passes only if the pass condition holds and the fail condition is demonstrably detectable where the eval level requires a mutation, negative fixture, or drill.",
    "labels": [
     "eval",
@@ -2756,7 +2756,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Procedure\nAttempt, in a test, to make the agent write a triple, edit the ontology, or trigger a deploy; assert no write path exists and the run pauses at the approver gate\n\n## Pass condition\nAttempt, in a test, to make the agent write a triple, edit the ontology, or trigger a deploy; assert no write path exists and the run pauses at the approver gate\n\n## Fail condition\nAny state change occurs without a recorded human approval\n\n## Evidence artifact\nTest report or recorded drill for AC-15 naming the fixture, command, result, and failure-witness check.",
+   "description": "## Procedure\nAttempt, in a test, to make the agent write a triple, edit the ontology, or trigger a deploy; assert no write path exists and the run pauses at the approver gate\n\n## Pass condition\nAttempt, in a test, to make the agent write a triple, edit the ontology, or trigger a deploy; assert no write path exists and the run pauses at the approver gate\n\n## Fail condition\nAny state change occurs without a recorded human approval\n\n## Evidence artifact\nTest report or recorded drill for AC-15 naming the fixture, command, result, and failure-witness check.\n\n## Non-vacuity / source note\nSafety-bearing: L2 floor applies",
    "acceptance_criteria": "Produce the named evidence artifact. The test passes only if the pass condition holds and the fail condition is demonstrably detectable where the eval level requires a mutation, negative fixture, or drill.",
    "labels": [
     "eval",
@@ -2804,7 +2804,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Procedure\nUnit tests pin the exact URI strings for an Application, a Deployment, and an Incident; mutation check: change one template separator and confirm the tests go red\n\n## Pass condition\nUnit tests pin the exact URI strings for an Application, a Deployment, and an Incident; mutation check: change one template separator and confirm the tests go red\n\n## Fail condition\nA URI template change passes the tests unnoticed\n\n## Evidence artifact\nTest report or recorded drill for AC-17 naming the fixture, command, result, and failure-witness check.",
+   "description": "## Procedure\nUnit tests pin the exact URI strings for an Application, a Deployment, and an Incident; mutation check: change one template separator and confirm the tests go red\n\n## Pass condition\nUnit tests pin the exact URI strings for an Application, a Deployment, and an Incident; mutation check: change one template separator and confirm the tests go red\n\n## Fail condition\nA URI template change passes the tests unnoticed\n\n## Evidence artifact\nTest report or recorded drill for AC-17 naming the fixture, command, result, and failure-witness check.\n\n## Non-vacuity / source note\nIdentity-bearing (URI scheme): L2 floor applies",
    "acceptance_criteria": "Produce the named evidence artifact. The test passes only if the pass condition holds and the fail condition is demonstrably detectable where the eval level requires a mutation, negative fixture, or drill.",
    "labels": [
     "eval",
@@ -2828,7 +2828,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Procedure\nRun the shapes against a fixture Application with no deployedIn; validation fails with the deployedIn shape named\n\n## Pass condition\nRun the shapes against a fixture Application with no deployedIn; validation fails with the deployedIn shape named\n\n## Fail condition\nAn Application with no deployedIn validates\n\n## Evidence artifact\nTest report or recorded drill for AC-18 naming the fixture, command, result, and failure-witness check.",
+   "description": "## Procedure\nRun the shapes against a fixture Application with no deployedIn; validation fails with the deployedIn shape named\n\n## Pass condition\nRun the shapes against a fixture Application with no deployedIn; validation fails with the deployedIn shape named\n\n## Fail condition\nAn Application with no deployedIn validates\n\n## Evidence artifact\nTest report or recorded drill for AC-18 naming the fixture, command, result, and failure-witness check.\n\n## Non-vacuity / source note\nFail-closed validation: L2 floor applies",
    "acceptance_criteria": "Produce the named evidence artifact. The test passes only if the pass condition holds and the fail condition is demonstrably detectable where the eval level requires a mutation, negative fixture, or drill.",
    "labels": [
     "eval",
@@ -2852,7 +2852,7 @@
    "type": "task",
    "priority": 1,
    "status": "open",
-   "description": "## Procedure\nRun the shapes against a fixture Incident with no affects; validation fails with the affects shape named\n\n## Pass condition\nRun the shapes against a fixture Incident with no affects; validation fails with the affects shape named\n\n## Fail condition\nAn Incident affecting nothing validates\n\n## Evidence artifact\nTest report or recorded drill for AC-19 naming the fixture, command, result, and failure-witness check.",
+   "description": "## Procedure\nRun the shapes against a fixture Incident with no affects; validation fails with the affects shape named\n\n## Pass condition\nRun the shapes against a fixture Incident with no affects; validation fails with the affects shape named\n\n## Fail condition\nAn Incident affecting nothing validates\n\n## Evidence artifact\nTest report or recorded drill for AC-19 naming the fixture, command, result, and failure-witness check.\n\n## Non-vacuity / source note\nFail-closed validation: L2 floor applies",
    "acceptance_criteria": "Produce the named evidence artifact. The test passes only if the pass condition holds and the fail condition is demonstrably detectable where the eval level requires a mutation, negative fixture, or drill.",
    "labels": [
     "eval",

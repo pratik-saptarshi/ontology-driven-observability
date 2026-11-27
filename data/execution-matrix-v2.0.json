@@ -469,7 +469,6 @@
     "PR-03"
    ],
    "function_tasks": [
-    "FN-06",
     "FN-07"
    ],
    "verification_mode": "Acceptance criteria and tests linked below."
@@ -509,7 +508,6 @@
     "PR-03"
    ],
    "function_tasks": [
-    "FN-06",
     "FN-07"
    ],
    "verification_mode": "Acceptance criteria and tests linked below."
@@ -549,7 +547,6 @@
     "PR-03"
    ],
    "function_tasks": [
-    "FN-06",
     "FN-07"
    ],
    "verification_mode": "Acceptance criteria and tests linked below."
@@ -589,7 +586,6 @@
     "PR-04"
    ],
    "function_tasks": [
-    "FN-06",
     "FN-07"
    ],
    "verification_mode": "Acceptance criteria and tests linked below."
@@ -624,10 +620,7 @@
    "delivery_slices": [
     "PR-05"
    ],
-   "function_tasks": [
-    "FN-03",
-    "FN-04"
-   ],
+   "function_tasks": [],
    "verification_mode": "Acceptance criteria and tests linked below."
   },
   {
@@ -736,9 +729,7 @@
    "delivery_slices": [
     "PR-07"
    ],
-   "function_tasks": [
-    "FN-06"
-   ],
+   "function_tasks": [],
    "verification_mode": "Acceptance criteria and tests linked below."
   },
   {
@@ -2269,7 +2260,6 @@
     "UC-10"
    ],
    "function_tasks": [
-    "FN-06",
     "FN-07"
    ],
    "delivery_slices": [
@@ -2306,7 +2296,6 @@
     "UC-10"
    ],
    "function_tasks": [
-    "FN-06",
     "FN-07"
    ],
    "delivery_slices": [
@@ -2343,7 +2332,6 @@
     "UC-10"
    ],
    "function_tasks": [
-    "FN-06",
     "FN-07"
    ],
    "delivery_slices": [
@@ -2380,7 +2368,6 @@
     "UC-10"
    ],
    "function_tasks": [
-    "FN-06",
     "FN-07"
    ],
    "delivery_slices": [
@@ -2418,10 +2405,7 @@
     "UC-02",
     "UC-03"
    ],
-   "function_tasks": [
-    "FN-03",
-    "FN-04"
-   ],
+   "function_tasks": [],
    "delivery_slices": [
     "PR-05"
    ],
@@ -2522,9 +2506,7 @@
    "behaviours": [
     "UC-05"
    ],
-   "function_tasks": [
-    "FN-06"
-   ],
+   "function_tasks": [],
    "delivery_slices": [
     "PR-07"
    ],
